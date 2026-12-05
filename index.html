@@ -431,6 +431,186 @@
         padding-bottom: 1rem;
       }
 
+      .game-section {
+        margin: clamp(2.5rem, 7vw, 5rem) auto 0;
+        width: min(860px, 100%);
+      }
+
+      .game-heading {
+        text-align: center;
+        margin-bottom: 1.35rem;
+      }
+
+      .game-heading h2 {
+        margin: 0.65rem 0 0;
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: clamp(1.65rem, 4vw, 2.5rem);
+        letter-spacing: -0.06em;
+      }
+
+      .game-heading p {
+        margin: 0.65rem 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+
+      .game-panel {
+        overflow: hidden;
+        border: 1px solid rgba(0, 217, 255, 0.28);
+        border-radius: 24px;
+        background: linear-gradient(145deg, rgba(17, 11, 32, 0.94), rgba(8, 8, 20, 0.97));
+        box-shadow: 0 0 44px rgba(0, 217, 255, 0.08), 0 22px 60px rgba(0, 0, 0, 0.28);
+      }
+
+      .game-hud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid rgba(157, 0, 255, 0.2);
+      }
+
+      .game-stat {
+        color: rgba(236, 232, 255, 0.68);
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .game-stat strong {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--c);
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: 1.05rem;
+        letter-spacing: 0;
+      }
+
+      .game-status {
+        flex: 1;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+
+      .game-screen {
+        position: relative;
+        height: clamp(250px, 46vw, 390px);
+        background:
+          radial-gradient(ellipse at 50% 70%, rgba(84, 15, 140, 0.25), transparent 50%),
+          linear-gradient(180deg, #090719, #100923 76%, #0a0717);
+      }
+
+      .game-screen::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        background: linear-gradient(180deg, rgba(8, 7, 23, 0.08), transparent 48%, rgba(8, 7, 23, 0.16));
+      }
+
+      .game-canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .game-overlay {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        text-align: center;
+        background: rgba(7, 5, 18, 0.26);
+      }
+
+      .game-overlay[hidden] {
+        display: none;
+      }
+
+      .game-overlay-copy {
+        max-width: 340px;
+        padding: 1.4rem 1.6rem;
+        border: 1px solid rgba(157, 0, 255, 0.32);
+        border-radius: 20px;
+        background: rgba(11, 8, 26, 0.84);
+        box-shadow: 0 0 36px rgba(157, 0, 255, 0.14);
+        backdrop-filter: blur(12px);
+      }
+
+      .game-overlay h3 {
+        margin: 0;
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: 1.15rem;
+      }
+
+      .game-overlay p {
+        margin: 0.65rem 0 1rem;
+        color: var(--muted);
+        font-size: 0.78rem;
+        line-height: 1.65;
+      }
+
+      .game-start {
+        padding: 0.72rem 1.15rem;
+        border: 1px solid rgba(0, 217, 255, 0.58);
+        border-radius: 999px;
+        color: var(--tx);
+        background: linear-gradient(100deg, rgba(0, 217, 255, 0.2), rgba(157, 0, 255, 0.22));
+        box-shadow: 0 0 20px rgba(0, 217, 255, 0.14);
+        cursor: pointer;
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .game-start:hover,
+      .game-start:focus-visible {
+        border-color: var(--c);
+        box-shadow: 0 0 25px rgba(0, 217, 255, 0.26);
+      }
+
+      .game-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.2rem;
+      }
+
+      .game-instructions {
+        color: rgba(236, 232, 255, 0.62);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        line-height: 1.6;
+      }
+
+      .lane-controls {
+        display: flex;
+        gap: 0.55rem;
+      }
+
+      .lane-btn {
+        width: 42px;
+        height: 38px;
+        border: 1px solid rgba(157, 0, 255, 0.46);
+        border-radius: 11px;
+        color: var(--tx);
+        background: rgba(157, 0, 255, 0.1);
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .lane-btn:hover,
+      .lane-btn:focus-visible {
+        border-color: var(--c);
+        background: rgba(0, 217, 255, 0.1);
+      }
+
       .footer h2 {
         margin: 0;
         font-family: "Unbounded", "Segoe UI", sans-serif;
@@ -537,6 +717,18 @@
           flex: 1;
           min-width: 120px;
         }
+
+        .game-hud {
+          padding: 0.8rem 0.9rem;
+        }
+
+        .game-status {
+          font-size: 0.66rem;
+        }
+
+        .game-controls {
+          padding: 0.8rem 0.9rem;
+        }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -571,6 +763,38 @@
           <button class="nav-btn" id="prevBtn" type="button" aria-label="Show previous project">&#8249;</button>
           <div class="hint">Drag • scroll • use arrows</div>
           <button class="nav-btn" id="nextBtn" type="button" aria-label="Show next project">&#8250;</button>
+        </div>
+      </section>
+
+      <section class="game-section" aria-labelledby="gameTitle">
+        <div class="game-heading">
+          <p class="eyebrow">A little side quest</p>
+          <h2 id="gameTitle">NEON DRIFT</h2>
+          <p>Race through the neon lanes, grab the energy orbs, and dodge the blocks.</p>
+        </div>
+        <div class="game-panel">
+          <div class="game-hud">
+            <div class="game-stat">Score<strong id="gameScore">0</strong></div>
+            <div class="game-status" id="gameStatus" aria-live="polite">Ready when you are</div>
+            <div class="game-stat" style="text-align: right">Best<strong id="gameBest">0</strong></div>
+          </div>
+          <div class="game-screen">
+            <canvas class="game-canvas" id="gameCanvas" aria-label="Neon Drift 3D lane runner game"></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <div class="game-overlay-copy">
+                <h3 id="overlayTitle">Ready to drift?</h3>
+                <p id="overlayCopy">Slide between lanes, collect glowing orbs, and don't hit the blocks.</p>
+                <button class="game-start" id="gameStart" type="button">Start run</button>
+              </div>
+            </div>
+          </div>
+          <div class="game-controls">
+            <span class="game-instructions">Move with ← → or A / D<br />Collect orbs • Avoid blocks</span>
+            <div class="lane-controls" aria-label="Move between lanes">
+              <button class="lane-btn" id="moveLeft" type="button" aria-label="Move left">←</button>
+              <button class="lane-btn" id="moveRight" type="button" aria-label="Move right">→</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -858,6 +1082,7 @@
       }, { passive: false });
 
       document.addEventListener('keydown', (event) => {
+        if (gameState === 'running') return;
         if (event.key === 'ArrowRight') {
           nextProject();
         }
@@ -869,6 +1094,268 @@
       renderCards();
       setCurrentIndex(0, true);
       requestAnimationFrame(animate);
+    </script>
+    <script>
+      const gameCanvas = document.getElementById('gameCanvas');
+      const gameContext = gameCanvas.getContext('2d');
+      const gameScreen = gameCanvas.parentElement;
+      const gameScore = document.getElementById('gameScore');
+      const gameBest = document.getElementById('gameBest');
+      const gameStatus = document.getElementById('gameStatus');
+      const gameOverlay = document.getElementById('gameOverlay');
+      const overlayTitle = document.getElementById('overlayTitle');
+      const overlayCopy = document.getElementById('overlayCopy');
+      const gameStart = document.getElementById('gameStart');
+      const laneButtons = [document.getElementById('moveLeft'), document.getElementById('moveRight')];
+
+      let gameWidth = 0;
+      let gameHeight = 0;
+      let gameState = 'ready';
+      let gameLane = 1;
+      let gamePoints = 0;
+      let bestPoints = 0;
+      let gameObjects = [];
+      let spawnClock = 0;
+      let spawnCount = 0;
+      let gameTime = 0;
+      let previousFrame = 0;
+      let starField = [];
+
+      function resizeGame() {
+        const bounds = gameScreen.getBoundingClientRect();
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        gameWidth = bounds.width;
+        gameHeight = bounds.height;
+        gameCanvas.width = Math.round(gameWidth * pixelRatio);
+        gameCanvas.height = Math.round(gameHeight * pixelRatio);
+        gameContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        starField = Array.from({ length: Math.max(24, Math.round(gameWidth / 12)) }, () => ({
+          x: Math.random() * gameWidth,
+          y: Math.random() * gameHeight * 0.72,
+          size: Math.random() * 1.4 + 0.3,
+          phase: Math.random() * Math.PI * 2
+        }));
+      }
+
+      function project(lane, depth) {
+        const perspective = 1 - depth;
+        const horizon = gameHeight * 0.16;
+        return {
+          x: gameWidth / 2 + lane * gameWidth * 0.31 * perspective,
+          y: horizon + perspective * perspective * gameHeight * 0.9,
+          scale: 0.18 + perspective * 1.2
+        };
+      }
+
+      function drawGame(time) {
+        const ctx = gameContext;
+        if (!gameWidth || !gameHeight) return;
+        ctx.clearRect(0, 0, gameWidth, gameHeight);
+
+        starField.forEach((star) => {
+          const pulse = 0.35 + (Math.sin(time * 0.0015 + star.phase) + 1) * 0.28;
+          ctx.globalAlpha = pulse;
+          ctx.fillStyle = '#d9c7ff';
+          ctx.fillRect(star.x, star.y, star.size, star.size);
+        });
+        ctx.globalAlpha = 1;
+
+        const topLeft = project(-1.6, 1);
+        const topRight = project(1.6, 1);
+        const bottomLeft = project(-1.6, 0);
+        const bottomRight = project(1.6, 0);
+        const trackGradient = ctx.createLinearGradient(0, gameHeight * 0.16, 0, gameHeight);
+        trackGradient.addColorStop(0, 'rgba(0, 217, 255, 0.02)');
+        trackGradient.addColorStop(1, 'rgba(157, 0, 255, 0.13)');
+        ctx.beginPath();
+        ctx.moveTo(topLeft.x, topLeft.y);
+        ctx.lineTo(topRight.x, topRight.y);
+        ctx.lineTo(bottomRight.x, bottomRight.y);
+        ctx.lineTo(bottomLeft.x, bottomLeft.y);
+        ctx.closePath();
+        ctx.fillStyle = trackGradient;
+        ctx.fill();
+
+        ctx.lineWidth = 1;
+        for (let laneLine = -1; laneLine <= 1; laneLine += 1) {
+          const near = project(laneLine, 0);
+          const far = project(laneLine, 1);
+          ctx.beginPath();
+          ctx.moveTo(far.x, far.y);
+          ctx.lineTo(near.x, near.y);
+          ctx.strokeStyle = laneLine === -1 || laneLine === 1
+            ? 'rgba(0, 217, 255, 0.46)'
+            : 'rgba(157, 0, 255, 0.5)';
+          ctx.shadowColor = laneLine === 0 ? '#9d00ff' : '#00d9ff';
+          ctx.shadowBlur = 10;
+          ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+
+        for (let line = 0; line < 14; line += 1) {
+          const phase = ((line / 14) + (gameTime * 0.48)) % 1;
+          const depth = 1 - phase;
+          const left = project(-1.6, depth);
+          const right = project(1.6, depth);
+          ctx.beginPath();
+          ctx.moveTo(left.x, left.y);
+          ctx.lineTo(right.x, right.y);
+          ctx.strokeStyle = `rgba(157, 0, 255, ${0.08 + phase * 0.3})`;
+          ctx.lineWidth = 0.6 + phase * 1.1;
+          ctx.stroke();
+        }
+
+        gameObjects.forEach((object) => {
+          const point = project(object.lane, object.depth);
+          const size = 10 * point.scale;
+          if (object.type === 'orb') {
+            const glow = ctx.createRadialGradient(point.x, point.y, 1, point.x, point.y, size * 2.5);
+            glow.addColorStop(0, 'rgba(0, 217, 255, 0.9)');
+            glow.addColorStop(0.35, 'rgba(157, 0, 255, 0.45)');
+            glow.addColorStop(1, 'rgba(157, 0, 255, 0)');
+            ctx.fillStyle = glow;
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, size * 2.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(point.x, point.y, size * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = '#b7f9ff';
+            ctx.shadowColor = '#00d9ff';
+            ctx.shadowBlur = 15 * point.scale;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+          } else {
+            const half = size * 0.72;
+            ctx.fillStyle = 'rgba(255, 43, 214, 0.2)';
+            ctx.strokeStyle = '#ff5ee1';
+            ctx.lineWidth = 1.4 * point.scale;
+            ctx.shadowColor = '#ff2bd6';
+            ctx.shadowBlur = 14 * point.scale;
+            ctx.beginPath();
+            ctx.moveTo(point.x - half, point.y - half);
+            ctx.lineTo(point.x + half, point.y - half);
+            ctx.lineTo(point.x + half, point.y + half);
+            ctx.lineTo(point.x - half, point.y + half);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          }
+        });
+
+        const player = project(gameLane - 1, 0.04);
+        const shipSize = Math.max(15, Math.min(26, gameWidth * 0.035));
+        const bob = gameState === 'running' ? Math.sin(time * 0.009) * 2 : Math.sin(time * 0.002) * 3;
+        ctx.save();
+        ctx.translate(player.x, player.y - 16 + bob);
+        ctx.shadowColor = '#00d9ff';
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = '#d8fcff';
+        ctx.strokeStyle = '#00d9ff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -shipSize);
+        ctx.lineTo(shipSize * 0.72, shipSize * 0.52);
+        ctx.lineTo(0, shipSize * 0.22);
+        ctx.lineTo(-shipSize * 0.72, shipSize * 0.52);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(157, 0, 255, 0.9)';
+        ctx.beginPath();
+        ctx.ellipse(0, shipSize * 0.66, shipSize * 0.22, shipSize * (0.25 + Math.sin(time * 0.02) * 0.08), 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function startGame() {
+        gameState = 'running';
+        gameLane = 1;
+        gamePoints = 0;
+        gameObjects = [];
+        spawnClock = 0;
+        spawnCount = 0;
+        gameTime = 0;
+        gameScore.textContent = '0';
+        gameStatus.textContent = 'Collect the energy';
+        gameOverlay.hidden = true;
+        previousFrame = 0;
+      }
+
+      function endGame() {
+        gameState = 'over';
+        bestPoints = Math.max(bestPoints, gamePoints);
+        gameBest.textContent = String(bestPoints);
+        gameStatus.textContent = 'Run complete';
+        overlayTitle.textContent = 'Nice run!';
+        overlayCopy.textContent = `You scored ${gamePoints}. Ready to beat your best?`;
+        gameStart.textContent = 'Run it back';
+        gameOverlay.hidden = false;
+      }
+
+      function moveLane(direction) {
+        if (gameState !== 'running') return;
+        gameLane = Math.max(0, Math.min(2, gameLane + direction));
+      }
+
+      function updateGame(time) {
+        const dt = previousFrame ? Math.min((time - previousFrame) / 1000, 0.04) : 0;
+        previousFrame = time;
+
+        if (gameState === 'running') {
+          gameTime += dt;
+          spawnClock += dt;
+          const spawnInterval = Math.max(0.48, 0.88 - gameTime * 0.009);
+          if (spawnClock >= spawnInterval) {
+            spawnClock = 0;
+            gameObjects.push({
+              lane: Math.floor(Math.random() * 3),
+              depth: 1,
+              type: spawnCount++ === 0 || Math.random() < 0.68 ? 'orb' : 'block'
+            });
+          }
+
+          gameObjects.forEach((object) => {
+            object.depth -= dt * (0.38 + Math.min(gameTime * 0.006, 0.2));
+            if (object.depth < 0.1 && !object.hit && object.lane === gameLane) {
+              object.hit = true;
+              if (object.type === 'block') {
+                endGame();
+              } else {
+                gamePoints += 10;
+                gameScore.textContent = String(gamePoints);
+                gameStatus.textContent = 'Orb collected +10';
+              }
+            }
+          });
+          gameObjects = gameObjects.filter((object) => object.depth > 0.035 && !object.hit);
+          if (gameState === 'running' && gameTime > 1 && Math.floor(gameTime) % 8 === 0) {
+            gameStatus.textContent = 'Speed increasing';
+          }
+        }
+
+        drawGame(time);
+        requestAnimationFrame(updateGame);
+      }
+
+      gameStart.addEventListener('click', startGame);
+      document.getElementById('moveLeft').addEventListener('click', () => moveLane(-1));
+      document.getElementById('moveRight').addEventListener('click', () => moveLane(1));
+      document.addEventListener('keydown', (event) => {
+        if (gameState === 'running' && (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a')) {
+          event.preventDefault();
+          moveLane(-1);
+        } else if (gameState === 'running' && (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd')) {
+          event.preventDefault();
+          moveLane(1);
+        } else if (event.code === 'Space' && gameState !== 'running' && !event.target.closest('button')) {
+          startGame();
+        }
+      });
+
+      window.addEventListener('resize', resizeGame);
+      resizeGame();
+      requestAnimationFrame(updateGame);
     </script>
   </body>
 </html>
