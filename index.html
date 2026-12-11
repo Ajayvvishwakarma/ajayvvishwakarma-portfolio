@@ -151,6 +151,34 @@
         color: var(--muted);
       }
 
+      .welcome-audio {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-top: 1.2rem;
+        padding: 0.72rem 1.1rem;
+        border: 1px solid rgba(0, 217, 255, 0.5);
+        border-radius: 999px;
+        color: var(--tx);
+        background: linear-gradient(100deg, rgba(0, 217, 255, 0.14), rgba(157, 0, 255, 0.2));
+        box-shadow: 0 0 22px rgba(0, 217, 255, 0.1);
+        cursor: pointer;
+        font-size: 0.74rem;
+        letter-spacing: 0.06em;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .welcome-audio:hover,
+      .welcome-audio:focus-visible {
+        transform: translateY(-2px);
+        box-shadow: 0 0 26px rgba(0, 217, 255, 0.24);
+      }
+
+      .welcome-audio:disabled {
+        cursor: not-allowed;
+        opacity: 0.65;
+      }
+
       .stage-wrap {
         margin-top: 2.6rem;
       }
@@ -789,6 +817,10 @@
         <p class="eyebrow">Creative developer</p>
         <h1 class="hero-title">Ajay Vishwakarma</h1>
         <p class="role">Full-stack developer • product thinker</p>
+        <button class="welcome-audio" id="welcomeAudio" type="button" aria-label="Play welcome greeting">
+          <span aria-hidden="true">▶</span>
+          <span id="welcomeAudioLabel" aria-live="polite">Hear my welcome</span>
+        </button>
       </section>
 
       <section class="stage-wrap" aria-label="Featured projects">
@@ -1412,6 +1444,41 @@
       window.addEventListener('resize', resizeGame);
       resizeGame();
       requestAnimationFrame(updateGame);
+    </script>
+    <script>
+      const welcomeAudio = document.getElementById('welcomeAudio');
+      const welcomeAudioLabel = document.getElementById('welcomeAudioLabel');
+
+      function playWelcome() {
+        if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+          welcomeAudioLabel.textContent = 'Voice is unavailable in this browser';
+          welcomeAudio.disabled = true;
+          return;
+        }
+
+        window.speechSynthesis.cancel();
+        const greeting = new SpeechSynthesisUtterance('Welcome, Dev Ajay.');
+        greeting.lang = 'en-IN';
+        greeting.rate = 0.92;
+        greeting.pitch = 1;
+        greeting.onstart = () => {
+          welcomeAudioLabel.textContent = 'Playing welcome';
+          welcomeAudio.setAttribute('aria-pressed', 'true');
+        };
+        greeting.onend = () => {
+          welcomeAudioLabel.textContent = 'Hear my welcome';
+          welcomeAudio.setAttribute('aria-pressed', 'false');
+        };
+        greeting.onerror = () => {
+          welcomeAudioLabel.textContent = 'Hear my welcome';
+          welcomeAudio.setAttribute('aria-pressed', 'false');
+        };
+        window.speechSynthesis.speak(greeting);
+      }
+
+      welcomeAudio.addEventListener('click', playWelcome);
+      playWelcome();
+      window.addEventListener('pagehide', () => window.speechSynthesis?.cancel(), { once: true });
     </script>
   </body>
 </html>
