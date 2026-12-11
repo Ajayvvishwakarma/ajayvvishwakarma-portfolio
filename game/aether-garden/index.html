@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090817" />
+    <meta name="description" content="Explore a luminous floating garden and find its hidden star portal." />
+    <title>Starfall Sanctuary — Aether Garden</title>
+  </head>
+  <body>
+    <canvas id="gardenWorld" aria-label="Interactive 3D floating island garden"></canvas>
+
+    <main class="game-shell">
+      <header class="game-topbar">
+        <div class="game-brand"><span class="brand-mark">✦</span> AETHER GARDEN</div>
+        <div class="world-status"><i></i> STARFALL SANCTUARY</div>
+      </header>
+
+      <section class="intro-card" id="introCard">
+        <p class="eyebrow"><span></span> A QUIET LITTLE ADVENTURE</p>
+        <h1>STARFALL<br /><em>SANCTUARY</em></h1>
+        <p class="intro-copy">Wander through a floating garden. Gather the lost stars and awaken the portal.</p>
+        <button class="play-button" id="playButton" type="button">
+          <span>ENTER THE GARDEN</span><b aria-hidden="true">↗</b>
+        </button>
+        <p class="control-hint">WASD / ARROWS TO EXPLORE</p>
+      </section>
+
+      <section class="game-hud" id="gameHud" aria-label="Adventure progress">
+        <div class="hud-card"><span>STARS FOUND</span><strong><span id="starCount">0</span><small> / 5</small></strong></div>
+        <p id="journeyHint" aria-live="polite">Find the five glowing star seeds</p>
+      </section>
+
+      <div class="touch-pad" id="touchPad" aria-label="Touch movement controls">
+        <button type="button" data-move="forward" aria-label="Move forward">↑</button>
+        <div>
+          <button type="button" data-move="left" aria-label="Move left">←</button>
+          <button type="button" data-move="backward" aria-label="Move backward">↓</button>
+          <button type="button" data-move="right" aria-label="Move right">→</button>
+        </div>
+      </div>
+
+      <section class="win-card" id="winCard" aria-live="polite">
+        <p class="eyebrow"><span></span> PORTAL AWAKENED</p>
+        <h2>YOU FOUND<br />THE WAY HOME.</h2>
+        <p>Every lost star is shining again. Thanks for exploring.</p>
+        <button class="play-button" id="replayButton" type="button">
+          <span>EXPLORE AGAIN</span><b aria-hidden="true">↻</b>
+        </button>
+      </section>
+
+      <footer class="game-footer">
+        <span>TAKE YOUR TIME · FOLLOW THE GLOW</span>
+        <span>✦ &nbsp; EXPLORE FREELY</span>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -21,7 +21,7 @@ body {
 
 body {
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(84, 48, 150, 0.2), transparent 42%),
+    radial-gradient(ellipse at 50% 40%, rgba(87, 67, 151, 0.2), transparent 46%),
     #090817;
 }
 
@@ -29,7 +29,7 @@ button {
   font: inherit;
 }
 
-#prismWorld {
+#gardenWorld {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -46,10 +46,10 @@ button {
 
 .game-topbar,
 .game-footer,
-.game-intro,
-.score-hud,
-.lane-controls,
-.end-card {
+.intro-card,
+.game-hud,
+.touch-pad,
+.win-card {
   position: absolute;
   z-index: 2;
   pointer-events: auto;
@@ -57,44 +57,40 @@ button {
 
 .game-topbar {
   top: 0;
-  left: 0;
   right: 0;
+  left: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 28px clamp(22px, 5vw, 64px);
+  padding: 27px clamp(22px, 5vw, 64px);
+}
+
+.game-brand,
+.world-status,
+.game-footer {
+  color: rgba(224, 221, 245, 0.7);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
 }
 
 .game-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: #f6f1ff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-decoration: none;
 }
 
-.brand-gem {
+.brand-mark {
   display: grid;
   width: 30px;
   height: 30px;
   place-items: center;
-  border: 1px solid rgba(151, 238, 255, 0.65);
+  border: 1px solid rgba(168, 227, 255, 0.55);
   border-radius: 10px;
-  color: #a4efff;
+  color: #b6ecff;
   font-size: 1rem;
-  box-shadow: 0 0 20px rgba(62, 215, 255, 0.28);
+  box-shadow: 0 0 20px rgba(62, 215, 255, 0.24);
   transform: rotate(45deg);
-}
-
-.world-status,
-.game-footer {
-  color: rgba(215, 213, 239, 0.62);
-  font-size: 0.58rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
 }
 
 .world-status {
@@ -109,21 +105,21 @@ button {
   border-radius: 50%;
   background: #85ffd3;
   box-shadow: 0 0 12px #63ffc5;
-  animation: status-pulse 1.8s ease-in-out infinite;
+  animation: status-pulse 2s ease-in-out infinite;
 }
 
-.game-intro {
+.intro-card {
   top: 50%;
-  left: clamp(24px, 9vw, 130px);
+  left: clamp(24px, 8vw, 112px);
   width: min(390px, calc(100% - 48px));
   transform: translateY(-45%);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.game-intro.is-hidden {
+.intro-card.is-hidden {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-18px, -45%);
+  transform: translate(-16px, -45%);
 }
 
 .eyebrow {
@@ -131,8 +127,8 @@ button {
   align-items: center;
   gap: 9px;
   margin: 0 0 17px;
-  color: #b7aecb;
-  font-size: 0.57rem;
+  color: #c3b9dd;
+  font-size: 0.55rem;
   font-weight: 700;
   letter-spacing: 0.2em;
 }
@@ -140,53 +136,53 @@ button {
 .eyebrow span {
   width: 22px;
   height: 1px;
-  background: #9c7dff;
+  background: #a78bfa;
   box-shadow: 0 0 12px #a37eff;
 }
 
 h1,
 h2 {
   margin: 0;
-  font-size: clamp(3.2rem, 7.5vw, 6.4rem);
+  font-size: clamp(2.8rem, 6.8vw, 5.7rem);
   font-weight: 700;
   letter-spacing: -0.085em;
-  line-height: 0.84;
+  line-height: 0.88;
 }
 
 h1 em {
   color: transparent;
   font-style: normal;
-  -webkit-text-stroke: 1px rgba(209, 195, 255, 0.9);
+  -webkit-text-stroke: 1px rgba(207, 191, 255, 0.92);
 }
 
 .intro-copy {
   max-width: 290px;
-  margin: 21px 0 25px;
-  color: rgba(218, 215, 237, 0.69);
-  font-size: 0.76rem;
+  margin: 20px 0 23px;
+  color: rgba(220, 216, 240, 0.72);
+  font-size: 0.75rem;
   line-height: 1.8;
 }
 
-.start-button {
+.play-button {
   display: inline-flex;
-  min-width: 176px;
+  min-width: 190px;
   align-items: center;
   justify-content: space-between;
-  gap: 22px;
+  gap: 18px;
   padding: 7px 8px 7px 17px;
-  border: 1px solid rgba(164, 222, 255, 0.48);
+  border: 1px solid rgba(171, 224, 255, 0.5);
   border-radius: 999px;
   color: #f8f6ff;
-  background: linear-gradient(110deg, rgba(89, 70, 177, 0.48), rgba(38, 185, 218, 0.14));
-  box-shadow: 0 0 32px rgba(104, 118, 255, 0.18), inset 0 0 20px rgba(255, 255, 255, 0.04);
+  background: linear-gradient(110deg, rgba(102, 75, 171, 0.48), rgba(38, 185, 218, 0.14));
+  box-shadow: 0 0 32px rgba(104, 118, 255, 0.17), inset 0 0 20px rgba(255, 255, 255, 0.04);
   cursor: pointer;
-  font-size: 0.61rem;
+  font-size: 0.58rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.start-button b {
+.play-button b {
   display: grid;
   width: 31px;
   height: 31px;
@@ -197,95 +193,114 @@ h1 em {
   font-size: 1rem;
 }
 
-.start-button:hover,
-.start-button:focus-visible {
+.play-button:hover,
+.play-button:focus-visible {
   border-color: rgba(194, 242, 255, 0.9);
   box-shadow: 0 0 42px rgba(104, 188, 255, 0.3);
   transform: translateY(-2px);
 }
 
-.score-hud {
-  top: 112px;
-  right: clamp(22px, 5vw, 64px);
-  display: flex;
-  gap: clamp(16px, 3vw, 34px);
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: opacity 0.4s ease, transform 0.4s ease;
+.control-hint {
+  margin: 15px 0 0;
+  color: rgba(207, 201, 230, 0.48);
+  font-size: 0.51rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
-.score-hud.is-visible {
+.game-hud {
+  top: 106px;
+  right: clamp(22px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 12px 16px;
+  border: 1px solid rgba(191, 171, 255, 0.2);
+  border-radius: 16px;
+  background: rgba(14, 12, 31, 0.56);
+  opacity: 0;
+  transform: translateY(-7px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  backdrop-filter: blur(12px);
+}
+
+.game-hud.is-visible {
   opacity: 1;
   transform: none;
 }
 
-.score-hud div {
-  min-width: 58px;
-  text-align: right;
-}
-
-.score-hud span {
+.hud-card span {
   display: block;
-  margin-bottom: 5px;
-  color: rgba(214, 208, 235, 0.53);
-  font-size: 0.48rem;
+  margin-bottom: 4px;
+  color: rgba(214, 208, 235, 0.54);
+  font-size: 0.46rem;
   font-weight: 700;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.16em;
 }
 
-.score-hud strong {
-  color: #f3edff;
-  font-size: 1.18rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-shadow: 0 0 18px rgba(176, 140, 255, 0.55);
+.hud-card strong {
+  color: #b9f4ff;
+  font-size: 1.22rem;
+  text-shadow: 0 0 18px rgba(111, 218, 255, 0.45);
 }
 
-.lane-controls {
+.hud-card small {
+  color: rgba(214, 208, 235, 0.56);
+  font-size: 0.72rem;
+}
+
+.game-hud > p {
+  max-width: 150px;
+  margin: 0;
+  color: rgba(218, 215, 237, 0.72);
+  font-size: 0.6rem;
+  line-height: 1.55;
+}
+
+.touch-pad {
   right: clamp(22px, 5vw, 64px);
-  bottom: 56px;
+  bottom: 52px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+
+.touch-pad > div {
   display: flex;
-  align-items: center;
-  gap: 11px;
-  color: rgba(215, 213, 239, 0.52);
-  font-size: 0.48rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  transition: opacity 0.35s ease;
+  gap: 4px;
 }
 
-.lane-controls.is-hidden {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.lane-controls button {
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(180, 161, 255, 0.38);
-  border-radius: 50%;
+.touch-pad button {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  place-items: center;
+  border: 1px solid rgba(184, 164, 255, 0.36);
+  border-radius: 13px;
   color: #f8f4ff;
   background: rgba(25, 21, 47, 0.72);
   cursor: pointer;
   font-size: 1rem;
-  transition: background 0.2s ease, transform 0.2s ease;
+  touch-action: none;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.lane-controls button:hover,
-.lane-controls button:focus-visible {
-  background: rgba(101, 83, 171, 0.65);
-  transform: scale(1.06);
+.touch-pad button:hover,
+.touch-pad button:focus-visible,
+.touch-pad button.is-active {
+  background: rgba(101, 83, 171, 0.72);
+  transform: scale(1.04);
 }
 
-.end-card {
+.win-card {
   top: 50%;
   left: 50%;
-  width: min(360px, calc(100% - 36px));
+  width: min(370px, calc(100% - 36px));
   padding: 30px 26px;
-  border: 1px solid rgba(182, 152, 255, 0.34);
+  border: 1px solid rgba(182, 152, 255, 0.36);
   border-radius: 24px;
-  background: rgba(13, 11, 30, 0.78);
-  box-shadow: 0 18px 70px rgba(5, 4, 17, 0.36), 0 0 42px rgba(139, 103, 255, 0.13);
+  background: rgba(13, 11, 30, 0.8);
+  box-shadow: 0 18px 70px rgba(5, 4, 17, 0.4), 0 0 42px rgba(139, 103, 255, 0.14);
   backdrop-filter: blur(18px);
   opacity: 0;
   pointer-events: none;
@@ -294,37 +309,37 @@ h1 em {
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.end-card.is-visible {
+.win-card.is-visible {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -50%) scale(1);
 }
 
-.end-card .eyebrow {
+.win-card .eyebrow {
   justify-content: center;
 }
 
-.end-card h2 {
-  font-size: clamp(2.4rem, 7vw, 3.2rem);
+.win-card h2 {
+  font-size: clamp(2.2rem, 6vw, 3rem);
 }
 
-.end-card > p:not(.eyebrow) {
+.win-card > p:not(.eyebrow) {
   margin: 17px 0 22px;
-  color: rgba(218, 215, 237, 0.69);
+  color: rgba(218, 215, 237, 0.72);
   font-size: 0.72rem;
   line-height: 1.7;
 }
 
-.end-card > p strong {
-  color: #a9efff;
-}
-
 .game-footer {
   right: clamp(22px, 5vw, 64px);
-  bottom: 24px;
+  bottom: 22px;
   left: clamp(22px, 5vw, 64px);
   display: flex;
   justify-content: space-between;
+  color: rgba(215, 213, 239, 0.5);
+  font-size: 0.48rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   pointer-events: none;
 }
 
@@ -337,18 +352,18 @@ h1 em {
     padding-top: 20px;
   }
 
-  .game-intro {
-    top: 45%;
-    left: 23px;
-    transform: translateY(-35%);
+  .intro-card {
+    top: 43%;
+    left: 22px;
+    transform: translateY(-32%);
   }
 
-  .game-intro.is-hidden {
-    transform: translate(-18px, -35%);
+  .intro-card.is-hidden {
+    transform: translate(-16px, -32%);
   }
 
   h1 {
-    font-size: clamp(3rem, 13vw, 5rem);
+    font-size: clamp(2.8rem, 12vw, 4.6rem);
   }
 
   .intro-copy {
@@ -356,28 +371,27 @@ h1 em {
     font-size: 0.7rem;
   }
 
-  .score-hud {
-    top: 80px;
-    right: 20px;
+  .game-hud {
+    top: 76px;
+    right: 18px;
+    left: 18px;
+    justify-content: space-between;
     gap: 12px;
+    padding: 10px 12px;
   }
 
-  .score-hud div {
-    min-width: 48px;
+  .game-hud > p {
+    max-width: 125px;
   }
 
-  .score-hud strong {
-    font-size: 1rem;
-  }
-
-  .lane-controls {
+  .touch-pad {
     right: 50%;
-    bottom: 45px;
+    bottom: 46px;
     transform: translateX(50%);
   }
 
   .game-footer {
-    bottom: 12px;
+    bottom: 10px;
     justify-content: center;
   }
 
