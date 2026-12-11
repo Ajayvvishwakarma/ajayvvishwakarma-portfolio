@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#090714" />
+    <meta name="description" content="Neon Drift is a fast, glowing lane runner. Collect energy orbs and dodge the blocks." />
+    <title>Neon Drift — Arcade Run</title>
+  </head>
+  <body>
+    <main class="arcade">
+      <header class="arcade-header">
+        <a class="brand" href="/" aria-label="Return to Ajay's portfolio"><span>AJ</span>_DEV</a>
+        <span class="world-status"><i></i> ARCADE / 04</span>
+      </header>
+
+      <section class="intro" id="intro">
+        <p class="eyebrow">A LITTLE SIDE QUEST</p>
+        <h1>NEON<br /><span>DRIFT</span></h1>
+        <p>Race through the neon lanes. Collect energy orbs and dodge the blocks.</p>
+        <button id="startButton" class="start-button" type="button">START RUN <span>↗</span></button>
+      </section>
+
+      <section class="hud" id="hud" aria-live="polite">
+        <div><span>SCORE</span><strong id="score">000</strong></div>
+        <p id="status">Ready when you are</p>
+        <div><span>BEST</span><strong id="best">000</strong></div>
+      </section>
+
+      <canvas id="gameCanvas" aria-label="Neon Drift arcade game"></canvas>
+
+      <div class="controls" id="controls">
+        <span>MOVE</span>
+        <button id="leftButton" type="button" aria-label="Move left">←</button>
+        <button id="rightButton" type="button" aria-label="Move right">→</button>
+        <span class="key-hint">ARROWS / A D</span>
+      </div>
+
+      <section class="game-over" id="gameOver" aria-live="polite">
+        <p class="eyebrow">RUN COMPLETE</p>
+        <h2>GOOD<br />DRIFT.</h2>
+        <p>You scored <strong id="finalScore">0</strong> points. Ready for another run?</p>
+        <button id="restartButton" class="start-button" type="button">PLAY AGAIN <span>↻</span></button>
+      </section>
+
+      <footer><a href="/">← BACK TO PORTFOLIO</a><span>COLLECT ✦ · AVOID THE PINK</span></footer>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -3,1520 +3,271 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#06020f" />
+    <meta name="theme-color" content="#080711" />
     <meta
       name="description"
-      content="Ajay Vishwakarma's personal portfolio featuring an immersive 3D cylinder project carousel."
+      content="Ajay Vishwakarma builds immersive web experiences, polished interfaces, and playful 3D worlds."
     />
-    <title>Ajay Vishwakarma | Portfolio</title>
+    <title>Ajay Vishwakarma — UI Engineer & Creative Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --bg: #06020f;
-        --bg-2: #120a22;
-        --c: #00d9ff;
-        --p: #9d00ff;
-        --m: #ff2bd6;
-        --tx: #ece8ff;
-        --muted: rgba(236, 232, 255, 0.72);
-        --panel: rgba(17, 11, 32, 0.86);
-        --panel-2: rgba(27, 13, 40, 0.9);
-        --line: rgba(157, 0, 255, 0.52);
-        --r: 232px;
-        --w: 260px;
-        --h: 340px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family: "Sora", "Segoe UI", sans-serif;
-        color: var(--tx);
-        background:
-          radial-gradient(circle at top right, rgba(157, 0, 255, 0.22), transparent 28%),
-          radial-gradient(circle at bottom left, rgba(0, 217, 255, 0.19), transparent 24%),
-          var(--bg);
-        overflow-x: hidden;
-        display: flex;
-        justify-content: center;
-        padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
-      }
-
-      body::before,
-      body::after {
-        content: "";
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-      }
-
-      body::before {
-        background: radial-gradient(circle at 80% 10%, rgba(157, 0, 255, 0.12), transparent 20%);
-      }
-
-      body::after {
-        background: radial-gradient(circle at 15% 85%, rgba(0, 217, 255, 0.12), transparent 24%);
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      input,
-      textarea,
-      select {
-        font: inherit;
-      }
-
-      .page {
-        width: min(1180px, 100%);
-        position: relative;
-        z-index: 1;
-      }
-
-      .topbar {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-top: 10px;
-      }
-
-      .brand {
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: 0.85rem;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        color: rgba(236, 232, 255, 0.78);
-        padding: 0.7rem 1.1rem;
-        border: 1px solid rgba(157, 0, 255, 0.34);
-        border-radius: 999px;
-        background: rgba(9, 8, 19, 0.5);
-        backdrop-filter: blur(10px);
-        box-shadow: 0 0 26px rgba(157, 0, 255, 0.12);
-      }
-
-      .hero {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        margin-top: 1.2rem;
-        text-align: center;
-      }
-
-      .eyebrow {
-        margin: 0;
-        font-size: 0.78rem;
-        letter-spacing: 0.22em;
-        text-transform: uppercase;
-        color: var(--c);
-        opacity: 0.9;
-      }
-
-      .hero-title {
-        margin: 1rem 0 0.25rem;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: clamp(2.7rem, 6vw, 6rem);
-        line-height: 0.94;
-        letter-spacing: -0.08em;
-        background: linear-gradient(90deg, var(--c) 0%, var(--p) 50%, var(--m) 100%);
-        background-clip: text;
-        -webkit-background-clip: text;
-        color: transparent;
-        -webkit-text-fill-color: transparent;
-        filter: drop-shadow(0 0 18px rgba(0, 217, 255, 0.35));
-        animation: pulseGlow 3s ease-in-out infinite alternate;
-      }
-
-      .role {
-        margin: 0.35rem 0 0;
-        font-size: 1rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
-      .welcome-audio {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin-top: 1.2rem;
-        padding: 0.72rem 1.1rem;
-        border: 1px solid rgba(0, 217, 255, 0.5);
-        border-radius: 999px;
-        color: var(--tx);
-        background: linear-gradient(100deg, rgba(0, 217, 255, 0.14), rgba(157, 0, 255, 0.2));
-        box-shadow: 0 0 22px rgba(0, 217, 255, 0.1);
-        cursor: pointer;
-        font-size: 0.74rem;
-        letter-spacing: 0.06em;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .welcome-audio:hover,
-      .welcome-audio:focus-visible {
-        transform: translateY(-2px);
-        box-shadow: 0 0 26px rgba(0, 217, 255, 0.24);
-      }
-
-      .welcome-audio:disabled {
-        cursor: not-allowed;
-        opacity: 0.65;
-      }
-
-      .stage-wrap {
-        margin-top: 2.6rem;
-      }
-
-      .stage {
-        position: relative;
-        width: min(100%, 980px);
-        margin: 0 auto;
-        perspective: 1200px;
-        user-select: none;
-        touch-action: pan-y;
-      }
-
-      .carousel-shell {
-        position: relative;
-        height: calc(var(--h) + 78px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        transform-style: preserve-3d;
-        cursor: grab;
-      }
-
-      .carousel-shell:active {
-        cursor: grabbing;
-      }
-
-      .carousel {
-        position: relative;
-        width: 0;
-        height: 0;
-        transform-style: preserve-3d;
-        will-change: transform;
-      }
-
-      .slot {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: var(--w);
-        height: var(--h);
-        margin-left: calc(var(--w) / -2);
-        margin-top: calc(var(--h) / -2);
-        transform-style: preserve-3d;
-        pointer-events: none;
-        transition: opacity 0.2s ease, filter 0.2s ease, visibility 0.2s ease;
-      }
-
-      .slot.is-front {
-        pointer-events: auto;
-      }
-
-      .slot .tilt {
-        width: 100%;
-        height: 100%;
-        transform-style: preserve-3d;
-        transition: transform 0.35s ease;
-      }
-
-      .card {
-        position: relative;
-        width: 100%;
-        height: 100%;
-        border-radius: 22px;
-        border: 1px solid rgba(157, 0, 255, 0.72);
-        background:
-          linear-gradient(160deg, rgba(26, 15, 43, 0.96), rgba(12, 8, 22, 0.96)),
-          rgba(17, 12, 28, 0.92);
-        box-shadow:
-          0 0 40px rgba(157, 0, 255, 0.18),
-          inset 0 0 0 1px rgba(157, 0, 255, 0.06),
-          inset 0 0 28px rgba(0, 217, 255, 0.08);
-        transform-style: preserve-3d;
-        transform: rotateY(0deg);
-        transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
-        overflow: hidden;
-      }
-
-      .slot.is-front .card {
-        box-shadow:
-          0 0 30px rgba(157, 0, 255, 0.28),
-          inset 0 0 18px rgba(0, 217, 255, 0.08),
-          0 22px 42px rgba(9, 5, 18, 0.6);
-      }
-
-      .card.is-flipped {
-        transform: rotateY(180deg);
-      }
-
-      .face {
-        position: absolute;
-        inset: 0;
-        backface-visibility: hidden;
-        border-radius: 22px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 1.15rem 1.15rem 1.1rem;
-      }
-
-      .face.front {
-        background:
-          linear-gradient(180deg, rgba(26, 12, 34, 0.96), rgba(11, 9, 21, 0.98)),
-          rgba(24, 14, 36, 0.8);
-      }
-
-      .face.back {
-        background:
-          linear-gradient(180deg, rgba(23, 10, 33, 0.98), rgba(10, 8, 20, 0.98)),
-          rgba(16, 8, 26, 0.92);
-        transform: rotateY(180deg);
-      }
-
-      .url-chip {
-        display: inline-flex;
-        align-self: flex-start;
-        padding: 0.38rem 0.7rem;
-        border-radius: 999px;
-        border: 1px solid rgba(0, 217, 255, 0.52);
-        background: rgba(0, 217, 255, 0.08);
-        color: var(--c);
-        font-size: 0.68rem;
-        line-height: 1;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        font-family: "SFMono-Regular", "Consolas", monospace;
-      }
-
-      .face h3 {
-        margin: 0;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: clamp(1.28rem, 2vw, 1.8rem);
-        line-height: 1.15;
-        letter-spacing: -0.04em;
-      }
-
-      .face p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.7;
-        font-size: 0.92rem;
-      }
-
-      .tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.45rem;
-      }
-
-      .tag {
-        padding: 0.38rem 0.62rem;
-        border-radius: 999px;
-        background: rgba(157, 0, 255, 0.12);
-        border: 1px solid rgba(157, 0, 255, 0.28);
-        color: rgba(236, 232, 255, 0.9);
-        font-size: 0.62rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .back-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.6rem;
-      }
-
-      .back-header .mini {
-        font-size: 0.7rem;
-        color: var(--c);
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .back-copy {
-        display: flex;
-        flex-direction: column;
-        gap: 0.7rem;
-      }
-
-      .back-copy ul {
-        margin: 0;
-        padding-left: 1.1rem;
-        display: grid;
-        gap: 0.5rem;
-        color: rgba(236, 232, 255, 0.86);
-        font-size: 0.83rem;
-        line-height: 1.5;
-      }
-
-      .back-copy li::marker {
-        color: var(--p);
-      }
-
-      .back-actions {
-        display: flex;
-        gap: 0.7rem;
-        margin-top: 0.3rem;
-      }
-
-      .action-btn {
-        flex: 1;
-        padding: 0.72rem 0.9rem;
-        border-radius: 999px;
-        border: 1px solid rgba(0, 217, 255, 0.45);
-        background: rgba(0, 217, 255, 0.08);
-        color: var(--tx);
-        font-size: 0.72rem;
-        letter-spacing: 0.09em;
-        text-transform: uppercase;
-        text-align: center;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      }
-
-      .action-btn:nth-child(2) {
-        border-color: rgba(157, 0, 255, 0.45);
-        background: rgba(157, 0, 255, 0.1);
-      }
-
-      .action-btn:hover,
-      .action-btn:focus-visible {
-        transform: translateY(-1px);
-        box-shadow: 0 0 18px rgba(0, 217, 255, 0.2);
-        border-color: rgba(0, 217, 255, 0.8);
-        outline: none;
-      }
-
-      .control-row {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin-top: 1.2rem;
-        gap: 1rem;
-      }
-
-      .nav-btn {
-        width: 52px;
-        height: 52px;
-        border: 1px solid rgba(157, 0, 255, 0.65);
-        background: rgba(18, 11, 29, 0.8);
-        color: var(--tx);
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        font-size: 1.55rem;
-        line-height: 1;
-        box-shadow: 0 0 22px rgba(157, 0, 255, 0.12);
-        transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .nav-btn:hover,
-      .nav-btn:focus-visible {
-        transform: translateY(-2px) scale(1.02);
-        border-color: rgba(0, 217, 255, 0.7);
-        box-shadow: 0 0 22px rgba(0, 217, 255, 0.18);
-        outline: none;
-      }
-
-      .hint {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        margin-top: 0.8rem;
-        width: 100%;
-        color: rgba(236, 232, 255, 0.62);
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        font-size: 0.68rem;
-      }
-
-      .footer {
-        margin-top: clamp(1.6rem, 4vw, 3rem);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 1.05rem;
-        text-align: center;
-        padding-bottom: 1rem;
-      }
-
-      .game-section {
-        margin: clamp(2.5rem, 7vw, 5rem) auto 0;
-        width: min(860px, 100%);
-      }
-
-      .game-heading {
-        text-align: center;
-        margin-bottom: 1.35rem;
-      }
-
-      .game-heading h2 {
-        margin: 0.65rem 0 0;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: clamp(1.65rem, 4vw, 2.5rem);
-        letter-spacing: -0.06em;
-      }
-
-      .game-heading p {
-        margin: 0.65rem 0 0;
-        color: var(--muted);
-        font-size: 0.88rem;
-        line-height: 1.7;
-      }
-
-      .game-panel {
-        overflow: hidden;
-        border: 1px solid rgba(0, 217, 255, 0.28);
-        border-radius: 24px;
-        background: linear-gradient(145deg, rgba(17, 11, 32, 0.94), rgba(8, 8, 20, 0.97));
-        box-shadow: 0 0 44px rgba(0, 217, 255, 0.08), 0 22px 60px rgba(0, 0, 0, 0.28);
-      }
-
-      .game-hud {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 1rem 1.2rem;
-        border-bottom: 1px solid rgba(157, 0, 255, 0.2);
-      }
-
-      .game-stat {
-        color: rgba(236, 232, 255, 0.68);
-        font-size: 0.68rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-      }
-
-      .game-stat strong {
-        display: block;
-        margin-top: 0.25rem;
-        color: var(--c);
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: 1.05rem;
-        letter-spacing: 0;
-      }
-
-      .game-status {
-        flex: 1;
-        text-align: center;
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
-
-      .game-screen {
-        position: relative;
-        height: clamp(250px, 46vw, 390px);
-        background:
-          radial-gradient(ellipse at 50% 70%, rgba(84, 15, 140, 0.25), transparent 50%),
-          linear-gradient(180deg, #090719, #100923 76%, #0a0717);
-      }
-
-      .game-screen::after {
-        position: absolute;
-        inset: 0;
-        content: "";
-        pointer-events: none;
-        background: linear-gradient(180deg, rgba(8, 7, 23, 0.08), transparent 48%, rgba(8, 7, 23, 0.16));
-      }
-
-      .game-canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .game-overlay {
-        position: absolute;
-        z-index: 1;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        padding: 1rem;
-        text-align: center;
-        background: rgba(7, 5, 18, 0.26);
-      }
-
-      .game-overlay[hidden] {
-        display: none;
-      }
-
-      .game-overlay-copy {
-        max-width: 340px;
-        padding: 1.4rem 1.6rem;
-        border: 1px solid rgba(157, 0, 255, 0.32);
-        border-radius: 20px;
-        background: rgba(11, 8, 26, 0.84);
-        box-shadow: 0 0 36px rgba(157, 0, 255, 0.14);
-        backdrop-filter: blur(12px);
-      }
-
-      .game-overlay h3 {
-        margin: 0;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: 1.15rem;
-      }
-
-      .game-overlay p {
-        margin: 0.65rem 0 1rem;
-        color: var(--muted);
-        font-size: 0.78rem;
-        line-height: 1.65;
-      }
-
-      .game-start {
-        padding: 0.72rem 1.15rem;
-        border: 1px solid rgba(0, 217, 255, 0.58);
-        border-radius: 999px;
-        color: var(--tx);
-        background: linear-gradient(100deg, rgba(0, 217, 255, 0.2), rgba(157, 0, 255, 0.22));
-        box-shadow: 0 0 20px rgba(0, 217, 255, 0.14);
-        cursor: pointer;
-        font-size: 0.72rem;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .game-start:hover,
-      .game-start:focus-visible {
-        border-color: var(--c);
-        box-shadow: 0 0 25px rgba(0, 217, 255, 0.26);
-      }
-
-      .game-controls {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-        padding: 0.9rem 1.2rem;
-      }
-
-      .game-instructions {
-        color: rgba(236, 232, 255, 0.62);
-        font-size: 0.68rem;
-        letter-spacing: 0.08em;
-        line-height: 1.6;
-      }
-
-      .lane-controls {
-        display: flex;
-        gap: 0.55rem;
-      }
-
-      .lane-btn {
-        width: 42px;
-        height: 38px;
-        border: 1px solid rgba(157, 0, 255, 0.46);
-        border-radius: 11px;
-        color: var(--tx);
-        background: rgba(157, 0, 255, 0.1);
-        cursor: pointer;
-        font-size: 1rem;
-      }
-
-      .lane-btn:hover,
-      .lane-btn:focus-visible {
-        border-color: var(--c);
-        background: rgba(0, 217, 255, 0.1);
-      }
-
-      .flight-section {
-        width: min(1000px, 100%);
-        margin: clamp(2.5rem, 7vw, 5rem) auto 0;
-      }
-
-      .flight-heading {
-        margin-bottom: 1.35rem;
-        text-align: center;
-      }
-
-      .flight-heading h2 {
-        margin: 0.65rem 0 0;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: clamp(1.65rem, 4vw, 2.5rem);
-        letter-spacing: -0.06em;
-      }
-
-      .flight-heading p {
-        margin: 0.65rem 0 0;
-        color: var(--muted);
-        font-size: 0.88rem;
-        line-height: 1.7;
-      }
-
-      .flight-frame-shell {
-        overflow: hidden;
-        border: 1px solid rgba(157, 0, 255, 0.48);
-        border-radius: 24px;
-        background: #080811;
-        box-shadow: 0 0 50px rgba(157, 0, 255, 0.14), 0 22px 60px rgba(0, 0, 0, 0.3);
-      }
-
-      .flight-frame {
-        display: block;
-        width: 100%;
-        height: clamp(500px, 62vw, 680px);
-        border: 0;
-      }
-
-      .garden-frame {
-        height: clamp(500px, 60vw, 650px);
-      }
-
-      .footer h2 {
-        margin: 0;
-        font-family: "Unbounded", "Segoe UI", sans-serif;
-        font-size: clamp(1.9rem, 4vw, 3.2rem);
-        letter-spacing: -0.06em;
-      }
-
-      .socials {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 0.8rem;
-      }
-
-      .pill {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-width: 140px;
-        padding: 0.82rem 1.1rem;
-        background: rgba(16, 11, 25, 0.78);
-        border: 1px solid rgba(157, 0, 255, 0.7);
-        border-radius: 999px;
-        box-shadow: 0 0 18px rgba(157, 0, 255, 0.12);
-        color: var(--tx);
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        font-size: 0.7rem;
-        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      }
-
-      .pill:hover,
-      .pill:focus-visible {
-        transform: translateY(-2px);
-        box-shadow: 0 0 22px rgba(157, 0, 255, 0.26), 0 0 18px rgba(0, 217, 255, 0.18);
-        border-color: rgba(0, 217, 255, 0.9);
-        outline: none;
-      }
-
-      :focus-visible {
-        outline: 2px solid var(--c);
-        outline-offset: 3px;
-      }
-
-      @keyframes pulseGlow {
-        0% {
-          filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.25));
-        }
-        100% {
-          filter: drop-shadow(0 0 26px rgba(157, 0, 255, 0.52));
-        }
-      }
-
-      @media (max-width: 760px) {
-        :root {
-          --r: 180px;
-          --w: 220px;
-          --h: 290px;
-        }
-
-        .role {
-          letter-spacing: 0.06em;
-        }
-
-        .carousel-shell {
-          height: calc(var(--h) + 52px);
-        }
-      }
-
-      @media (max-width: 600px) {
-        :root {
-          --r: 150px;
-          --w: 200px;
-          --h: 270px;
-        }
-
-        body {
-          padding-left: 12px;
-          padding-right: 12px;
-        }
-
-        .brand {
-          letter-spacing: 0.12em;
-        }
-
-        .hero-title {
-          font-size: clamp(2.5rem, 13vw, 4.1rem);
-        }
-
-        .role {
-          font-size: 0.76rem;
-        }
-
-        .nav-btn {
-          width: 46px;
-          height: 46px;
-        }
-
-        .socials {
-          width: 100%;
-        }
-
-        .pill {
-          flex: 1;
-          min-width: 120px;
-        }
-
-        .game-hud {
-          padding: 0.8rem 0.9rem;
-        }
-
-        .game-status {
-          font-size: 0.66rem;
-        }
-
-        .game-controls {
-          padding: 0.8rem 0.9rem;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-          animation: none !important;
-          transition: none !important;
-          scroll-behavior: auto !important;
-        }
-      }
-    </style>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23080711'/%3E%3Ctext x='14' y='44' font-size='32' font-family='sans-serif' font-weight='700' fill='%236ee7fa'%3EAJ%3C/text%3E%3C/svg%3E" />
   </head>
   <body>
-    <div class="page">
-      <header class="topbar" aria-label="Site header">
-        <div class="brand">Ajay Vishwakarma</div>
-      </header>
+    <div class="page-progress" id="pageProgress"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
 
-      <section class="hero" aria-label="Introduction">
-        <p class="eyebrow">Creative developer</p>
-        <h1 class="hero-title">Ajay Vishwakarma</h1>
-        <p class="role">Full-stack developer • product thinker</p>
-        <button class="welcome-audio" id="welcomeAudio" type="button" aria-label="Play welcome greeting">
-          <span aria-hidden="true">▶</span>
-          <span id="welcomeAudioLabel" aria-live="polite">Hear my welcome</span>
-        </button>
-      </section>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Ajay Dev, home">
+        <span class="brand-mark">AJ<span>_</span></span>
+        <span class="brand-name">AJ<span>_</span>Dev</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#stack">Stack</a>
+        <a class="nav-contact" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-      <section class="stage-wrap" aria-label="Featured projects">
-        <div class="stage" id="stage">
-          <div class="carousel-shell">
-            <div class="carousel" id="carousel" aria-label="Project carousel"></div>
+    <main>
+      <section class="hero section-wrap" id="home">
+        <div class="hero-copy">
+          <div class="availability"><span class="pulse-dot"></span> Available for new projects</div>
+          <p class="eyebrow hero-eyebrow">FULL-STACK DEVELOPER <span>·</span> CREATIVE BUILDER</p>
+          <h1>Hello, I'm<br /><span class="gradient-text">Ajay Vishwakarma</span></h1>
+          <p class="hero-role">UI Eng<span class="typing-cursor">▋</span></p>
+          <p class="hero-description">
+            I architect immersive web products blending full-stack engineering, polished UI systems,
+            and performance-first experiences for modern digital brands.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">View projects <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#contact">Contact me <span aria-hidden="true">↗</span></a>
           </div>
+          <a class="scroll-hint" href="#about"><span class="scroll-line"></span> Scroll to explore</a>
         </div>
 
-        <div class="control-row" aria-label="Carousel controls">
-          <button class="nav-btn" id="prevBtn" type="button" aria-label="Show previous project">&#8249;</button>
-          <div class="hint">Drag • scroll • use arrows</div>
-          <button class="nav-btn" id="nextBtn" type="button" aria-label="Show next project">&#8250;</button>
-        </div>
-      </section>
-
-      <section class="game-section" aria-labelledby="gameTitle">
-        <div class="game-heading">
-          <p class="eyebrow">A little side quest</p>
-          <h2 id="gameTitle">NEON DRIFT</h2>
-          <p>Race through the neon lanes, grab the energy orbs, and dodge the blocks.</p>
-        </div>
-        <div class="game-panel">
-          <div class="game-hud">
-            <div class="game-stat">Score<strong id="gameScore">0</strong></div>
-            <div class="game-status" id="gameStatus" aria-live="polite">Ready when you are</div>
-            <div class="game-stat" style="text-align: right">Best<strong id="gameBest">0</strong></div>
+        <div class="hero-visual" aria-label="Abstract 3D developer illustration">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+          <div class="orbit orbit-three" aria-hidden="true"></div>
+          <div class="hero-orb" aria-hidden="true">
+            <div class="orb-core">AJ</div>
+            <span class="orb-spark spark-one">✦</span>
+            <span class="orb-spark spark-two">✧</span>
+            <span class="orb-spark spark-three">✦</span>
           </div>
-          <div class="game-screen">
-            <canvas class="game-canvas" id="gameCanvas" aria-label="Neon Drift 3D lane runner game"></canvas>
-            <div class="game-overlay" id="gameOverlay">
-              <div class="game-overlay-copy">
-                <h3 id="overlayTitle">Ready to drift?</h3>
-                <p id="overlayCopy">Slide between lanes, collect glowing orbs, and don't hit the blocks.</p>
-                <button class="game-start" id="gameStart" type="button">Start run</button>
-              </div>
-            </div>
+          <div class="code-float code-react"><span class="code-blue">&lt;</span>React /<span class="code-blue">&gt;</span></div>
+          <div class="code-float code-node"><span class="code-green">{</span> node.js <span class="code-green">}</span></div>
+          <div class="code-float code-live"><span class="pulse-dot"></span> building cool stuff</div>
+          <div class="visual-caption"><span>CREATIVE MODE</span><span>01 / 04</span></div>
+        </div>
+      </section>
+
+      <section class="stats section-wrap" aria-label="Portfolio highlights">
+        <div class="stat"><strong>12<span>+</span></strong><span>Projects built</span></div>
+        <div class="stat"><strong>20<span>+</span></strong><span>Tools &amp; technologies</span></div>
+        <div class="stat"><strong>100<span>%</span></strong><span>Responsive builds</span></div>
+        <div class="stat"><strong>24<span>h</span></strong><span>Typical reply time</span></div>
+      </section>
+
+      <section class="section-wrap about-section" id="about">
+        <div class="about-visual reveal">
+          <div class="portrait-frame">
+            <div class="portrait-glow"></div>
+            <div class="portrait-monogram">AJ<span>.</span></div>
+            <span class="portrait-ring ring-a"></span>
+            <span class="portrait-ring ring-b"></span>
+            <div class="portrait-label"><span>CREATIVE DEVELOPER</span><span>INDIA · IST</span></div>
           </div>
-          <div class="game-controls">
-            <span class="game-instructions">Move with ← → or A / D<br />Collect orbs • Avoid blocks</span>
-            <div class="lane-controls" aria-label="Move between lanes">
-              <button class="lane-btn" id="moveLeft" type="button" aria-label="Move left">←</button>
-              <button class="lane-btn" id="moveRight" type="button" aria-label="Move right">→</button>
-            </div>
+          <span class="float-tag tag-code">&lt;code /&gt;</span>
+          <span class="float-tag tag-spark">✳</span>
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow"><span class="section-index">01</span> ABOUT</p>
+          <h2>Designing high-impact<br /><span class="gradient-text">digital experiences.</span></h2>
+          <p>
+            I'm a developer focused on creating intuitive and futuristic interfaces while keeping
+            architecture scalable and maintainable. I enjoy transforming complex requirements into
+            elegant products using modern frontend, backend, and automation workflows.
+          </p>
+          <p>
+            My workflow blends UX sensitivity with engineering rigor: clean code, smart animations,
+            and measurable outcomes.
+          </p>
+          <a class="text-link" href="#contact">More about my approach <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="section-wrap skills-section">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="section-index">02</span> SKILL MATRIX</p>
+          <h2>My toolkit, <span class="gradient-text">at a glance.</span></h2>
+        </div>
+        <div class="skills-panel reveal">
+          <div class="skill-row"><div><span>HTML</span><span>95%</span></div><div class="skill-track"><i style="--level:95%"></i></div></div>
+          <div class="skill-row"><div><span>CSS</span><span>93%</span></div><div class="skill-track"><i style="--level:93%"></i></div></div>
+          <div class="skill-row"><div><span>JavaScript</span><span>92%</span></div><div class="skill-track"><i style="--level:92%"></i></div></div>
+          <div class="skill-row"><div><span>React</span><span>88%</span></div><div class="skill-track"><i style="--level:88%"></i></div></div>
+          <div class="skill-row"><div><span>Node.js</span><span>84%</span></div><div class="skill-track"><i style="--level:84%"></i></div></div>
+          <div class="skill-row"><div><span>Python</span><span>82%</span></div><div class="skill-track"><i style="--level:82%"></i></div></div>
+        </div>
+      </section>
+
+      <section class="section-wrap services-section" id="services">
+        <div class="section-heading section-heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="section-index">03</span> SERVICES</p>
+            <h2>What I <span class="gradient-text">do.</span></h2>
           </div>
+          <p class="heading-aside">Thoughtful digital craft, from first sketch to final deploy.</p>
         </div>
-      </section>
-
-      <section class="flight-section" aria-labelledby="flightTitle">
-        <div class="flight-heading">
-          <p class="eyebrow">Immersive 3D side quest</p>
-          <h2 id="flightTitle">NEXUS: FLIGHT EXPERIENCE</h2>
-          <p>Take the controls, weave through the ion storm, and collect glowing energy cores.</p>
-        </div>
-        <div class="flight-frame-shell">
-          <iframe
-            class="flight-frame"
-            src="/game/"
-            title="NEXUS 3D flight game"
-            loading="lazy"
-            allow="fullscreen"
-          ></iframe>
-        </div>
-      </section>
-
-      <section class="flight-section" aria-labelledby="gardenTitle">
-        <div class="flight-heading">
-          <p class="eyebrow">A peaceful 3D adventure</p>
-          <h2 id="gardenTitle">AETHER GARDEN</h2>
-          <p>Explore a floating sanctuary, gather five lost stars, and awaken its hidden portal.</p>
-        </div>
-        <div class="flight-frame-shell">
-          <iframe
-            class="flight-frame garden-frame"
-            src="/game/aether-garden/"
-            title="Aether Garden 3D exploration game"
-            loading="lazy"
-            allow="fullscreen"
-          ></iframe>
-        </div>
-      </section>
-
-      <section class="flight-section" aria-labelledby="prismTitle">
-        <div class="flight-heading">
-          <p class="eyebrow">A glowing 3D crystal runner</p>
-          <h2 id="prismTitle">PRISM RUN: LUMEN VALLEY</h2>
-          <p>Roll through the luminous valley, collect prisms, and dodge the shifting shards.</p>
-        </div>
-        <div class="flight-frame-shell">
-          <iframe
-            class="flight-frame"
-            src="/game/prism-run/"
-            title="Prism Run 3D crystal runner"
-            loading="lazy"
-            allow="fullscreen"
-          ></iframe>
-        </div>
-      </section>
-
-      <footer class="footer" aria-label="Contact links">
-        <h2>Let's build something</h2>
-        <div class="socials">
-          <a class="pill" href="mailto:hello@ajayvishwakarma.dev" target="_blank" rel="noreferrer">Email</a>
-          <a class="pill" href="https://github.com/Ajayvvishwakarma" target="_blank" rel="noreferrer">GitHub</a>
-          <a class="pill" href="https://www.linkedin.com/in/ajay-vishwakarma/" target="_blank" rel="noreferrer">LinkedIn</a>
-        </div>
-      </footer>
-    </div>
-
-    <script>
-      // Update this section to change your name, role, project content, and links.
-      const PROJECTS = [
-        {
-          title: 'Neon Commerce',
-          description: 'A conversion-focused storefront for premium gadgets with adaptive UX and dynamic product storytelling.',
-          tags: ['React', 'Commerce', 'UX'],
-          highlights: [
-            'Personalized merchandising built around conversion experiments.',
-            'Performance-first checkout flows for mobile-first shoppers.',
-            'A/B testing insights baked into the product experience.'
-          ],
-          live: 'https://example.com/neon-commerce',
-          github: 'https://github.com/',
-          urlLabel: 'neoncommerce.dev'
-        },
-        {
-          title: 'Orbital Analytics',
-          description: 'A space-themed real-time dashboard for monitoring product metrics, funnels, and live operational health.',
-          tags: ['Analytics', 'Node', 'Data'],
-          highlights: [
-            'Built live KPI views for product, growth, and engineering teams.',
-            'Saved reporting windows for daily executive reviews.',
-            'Lowered analyst overhead with intuitive drill-down workflows.'
-          ],
-          live: 'https://example.com/orbital-analytics',
-          github: 'https://github.com/',
-          urlLabel: 'orbital.io'
-        },
-        {
-          title: 'Signal Forge',
-          description: 'A SaaS control panel for automating onboarding, evaluations, and customer success touchpoints.',
-          tags: ['SaaS', 'Automation', 'AI'],
-          highlights: [
-            'Automated lifecycle messaging across acquisition and retention stages.',
-            'Unified customer health scoring and user segmentation logic.',
-            'Designed workflows for scale without sacrificing clarity.'
-          ],
-          live: 'https://example.com/signal-forge',
-          github: 'https://github.com/',
-          urlLabel: 'signalforge.app'
-        },
-        {
-          title: 'Luma Studio',
-          description: 'A polished portfolio and CMS platform for agencies, creators, and boutique design studios.',
-          tags: ['CMS', 'Design', 'Brand'],
-          highlights: [
-            'Improved editorial publishing speed for content-heavy teams.',
-            'Crafted modular layouts that flex across campaign types.',
-            'Built reusable templates that kept visual quality consistent.'
-          ],
-          live: 'https://example.com/luma-studio',
-          github: 'https://github.com/',
-          urlLabel: 'lumastudio.co'
-        },
-        {
-          title: 'Drift Desk',
-          description: 'A collaborative workspace for remote teams with structured planning, task groups, and delivery tracking.',
-          tags: ['Collab', 'Product', 'Ops'],
-          highlights: [
-            'Streamlined sprint planning and workload balancing across teams.',
-            'Connected planning artifacts to execution visibility in real time.',
-            'Reduced coordination drag with clearer handoff patterns.'
-          ],
-          live: 'https://example.com/drift-desk',
-          github: 'https://github.com/',
-          urlLabel: 'driftdesk.io'
-        },
-        {
-          title: 'Northstar Labs',
-          description: 'A discovery platform helping research and product teams collect, compare, and synthesize user insights.',
-          tags: ['Research', 'UX', 'API'],
-          highlights: [
-            'Turned research synthesis into a faster and more structured process.',
-            'Built data-rich comparison views for evidence-based decisions.',
-            'Designed collaborative workflows for teams working across regions.'
-          ],
-          live: 'https://example.com/northstar-labs',
-          github: 'https://github.com/',
-          urlLabel: 'northstarlabs.ai'
-        }
-      ];
-
-      const carousel = document.getElementById('carousel');
-      const stage = document.getElementById('stage');
-      const prevBtn = document.getElementById('prevBtn');
-      const nextBtn = document.getElementById('nextBtn');
-      const totalProjects = PROJECTS.length;
-      const step = 360 / totalProjects;
-
-      let currentIndex = 0;
-      let rotation = 0;
-      let targetRotation = 0;
-      let dragStartX = 0;
-      let dragStartRotation = 0;
-      let dragDistance = 0;
-      let suppressClick = false;
-      let flipState = new Array(totalProjects).fill(false);
-
-      function clampIndex(value) {
-        return (value + totalProjects) % totalProjects;
-      }
-
-      function setCurrentIndex(index, immediate = false) {
-        currentIndex = clampIndex(index);
-        targetRotation = -(currentIndex * step);
-        if (immediate) {
-          rotation = targetRotation;
-        }
-        flipState = new Array(totalProjects).fill(false);
-        updateCards();
-      }
-
-      function renderCards() {
-        carousel.innerHTML = PROJECTS.map((project, index) => `
-          <article class="slot" data-index="${index}" aria-label="Project ${project.title}">
-            <div class="tilt" tabindex="0" aria-label="Project card for ${project.title}">
-              <div class="card" aria-label="Front of ${project.title}">
-                <div class="face front">
-                  <span class="url-chip">${project.urlLabel}</span>
-                  <div>
-                    <h3>${project.title}</h3>
-                  </div>
-                  <p>${project.description}</p>
-                  <div class="tags">
-                    ${project.tags.map((tag) => `<span class="tag">${tag}</span>`).join('')}
-                  </div>
-                </div>
-
-                <div class="face back">
-                  <div class="back-header">
-                    <span class="mini">Project</span>
-                    <span class="url-chip">${project.urlLabel}</span>
-                  </div>
-                  <div class="back-copy">
-                    <h3>${project.title}</h3>
-                    <ul>
-                      ${project.highlights.map((line) => `<li>${line}</li>`).join('')}
-                    </ul>
-                  </div>
-                  <div class="back-actions">
-                    <a class="action-btn" href="${project.live}" target="_blank" rel="noreferrer">Live demo</a>
-                    <a class="action-btn" href="${project.github}" target="_blank" rel="noreferrer">GitHub</a>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <div class="services-grid">
+          <article class="service-card reveal" tabindex="0">
+            <div class="service-top"><span>01 / BUILD</span><span class="service-icon">&lt;/&gt;</span></div>
+            <h3>Frontend<br />Engineering</h3>
+            <p>Fast, accessible and pixel-perfect interfaces with React, modern CSS and clean component systems.</p>
+            <div class="service-details"><span>React &amp; component systems</span><span>Responsive, mobile-first layouts</span><span>Accessibility built in</span></div>
+            <span class="card-hint">hover to explore <b>↗</b></span>
           </article>
-        `).join('');
+          <article class="service-card reveal" tabindex="0">
+            <div class="service-top"><span>02 / CONNECT</span><span class="service-icon">{ }</span></div>
+            <h3>Backend<br />&amp; APIs</h3>
+            <p>Scalable Node.js and Python services, REST APIs, authentication and database design.</p>
+            <div class="service-details"><span>REST APIs with Node &amp; Express</span><span>Auth &amp; role-based access</span><span>SQL &amp; NoSQL data models</span></div>
+            <span class="card-hint">hover to explore <b>↗</b></span>
+          </article>
+          <article class="service-card reveal" tabindex="0">
+            <div class="service-top"><span>03 / MOTION</span><span class="service-icon">✳</span></div>
+            <h3>Motion<br />&amp; UI Design</h3>
+            <p>Interactive animations, micro-interactions and 3D effects that make products feel alive.</p>
+            <div class="service-details"><span>3D &amp; WebGL scenes</span><span>Scroll-driven animation</span><span>Figma to code</span></div>
+            <span class="card-hint">hover to explore <b>↗</b></span>
+          </article>
+          <article class="service-card reveal" tabindex="0">
+            <div class="service-top"><span>04 / OPTIMIZE</span><span class="service-icon">↗</span></div>
+            <h3>Performance<br />&amp; SEO</h3>
+            <p>Lean, search-friendly builds with carefully tuned assets and great real-world speed.</p>
+            <div class="service-details"><span>Optimized images &amp; fonts</span><span>Metadata &amp; structured data</span><span>Core Web Vitals tuning</span></div>
+            <span class="card-hint">hover to explore <b>↗</b></span>
+          </article>
+        </div>
+      </section>
 
-        const cards = [...document.querySelectorAll('.slot')];
-        cards.forEach((slot) => {
-          const tilt = slot.querySelector('.tilt');
-          const card = slot.querySelector('.card');
-          const index = Number(slot.dataset.index);
+      <section class="section-wrap stack-section" id="stack">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="section-index">04</span> TECH STACK</p>
+          <h2>Tools I work <span class="gradient-text">with.</span></h2>
+          <p>From pixel-level UI to server logic, I pick the right tool for the job.</p>
+        </div>
+        <div class="stack-stage reveal">
+          <div class="stack-orbit orbit-a"></div>
+          <div class="stack-orbit orbit-b"></div>
+          <div class="stack-core"><span>AJ</span><small>BUILD<br />BOLDLY</small></div>
+          <span class="stack-chip chip-1">React</span><span class="stack-chip chip-2">Node.js</span>
+          <span class="stack-chip chip-3">Three.js</span><span class="stack-chip chip-4">TypeScript</span>
+          <span class="stack-chip chip-5">Figma</span><span class="stack-chip chip-6">Python</span>
+          <span class="stack-chip chip-7">CSS</span><span class="stack-chip chip-8">GSAP</span>
+          <span class="stack-chip chip-9">MongoDB</span><span class="stack-chip chip-10">REST API</span>
+          <div class="stack-caption">DRAG THE ORBIT <span>↻</span></div>
+        </div>
+        <div class="tech-cloud reveal" aria-label="Technologies">
+          <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span>
+          <span>Vite</span><span>Tailwind</span><span>GSAP</span><span>Three.js</span><span>Figma</span>
+          <span>Node.js</span><span>Express</span><span>Python</span><span>MongoDB</span><span>PostgreSQL</span>
+          <span>REST APIs</span><span>Git</span><span>GitHub</span><span>Netlify</span><span>Postman</span>
+        </div>
+      </section>
 
-          tileFrontCard(tilt, card, index);
-        });
-      }
+      <section class="section-wrap work-section" id="work">
+        <div class="section-heading section-heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="section-index">05</span> MAIN FEATURE</p>
+            <h2>Selected <span class="gradient-text">work.</span></h2>
+          </div>
+          <div class="work-controls">
+            <button class="round-button" id="workPrev" type="button" aria-label="Previous project">←</button>
+            <button class="round-button" id="workNext" type="button" aria-label="Next project">→</button>
+          </div>
+        </div>
+        <div class="work-stage reveal" id="workStage" aria-label="Featured project carousel"></div>
+        <div class="work-dots" id="workDots" aria-label="Choose a project"></div>
+        <div class="work-foot"><span>DRAG TO EXPLORE</span><span id="workCount">01 / 04</span></div>
+      </section>
 
-      function tileFrontCard(tilt, card, index) {
-        tilt.addEventListener('pointermove', (event) => {
-          if (index !== currentIndex) return;
-          const rect = tilt.getBoundingClientRect();
-          const px = (event.clientX - rect.left) / rect.width - 0.5;
-          const py = (event.clientY - rect.top) / rect.height - 0.5;
-          const rotateX = py * -18;
-          const rotateY = px * 18;
-          tilt.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
+      <section class="section-wrap arcade-section" id="games">
+        <div class="section-heading section-heading-row reveal">
+          <div>
+            <p class="eyebrow"><span class="section-index">06</span> PLAYABLE WORLDS</p>
+            <h2>A little room <span class="gradient-text">to play.</span></h2>
+          </div>
+          <p class="heading-aside">Four little worlds. Pick one and jump right in.</p>
+        </div>
+        <div class="arcade-grid">
+          <a class="arcade-card reveal" href="/game/" aria-label="Play NEXUS, a 3D space flight game">
+            <div class="arcade-art art-nexus"><span class="art-orbit orbit-x"></span><span class="art-orbit orbit-y"></span><span class="art-cube">✧</span><span class="art-code">N° 01</span></div>
+            <div class="arcade-meta"><span>3D SPACE FLIGHT</span><span>↗</span></div>
+            <h3>NEXUS</h3><p>Steer through the ion storm. Chase the energy cores.</p>
+            <span class="arcade-cta">Enter the experience <b>↗</b></span>
+          </a>
+          <a class="arcade-card reveal" href="/game/aether-garden/" aria-label="Explore Aether Garden, a 3D exploration game">
+            <div class="arcade-art art-aether"><span class="garden-moon"></span><span class="garden-island"></span><span class="garden-star star-a">✦</span><span class="garden-star star-b">✧</span><span class="art-code">N° 02</span></div>
+            <div class="arcade-meta"><span>3D EXPLORATION</span><span>↗</span></div>
+            <h3>Aether Garden</h3><p>Wander through a floating sanctuary and find its lost stars.</p>
+            <span class="arcade-cta">Explore the garden <b>↗</b></span>
+          </a>
+          <a class="arcade-card reveal" href="/game/prism-run/" aria-label="Play Prism Run, a 3D crystal runner">
+            <div class="arcade-art art-prism"><span class="prism-lane"></span><span class="prism-gem gem-a"></span><span class="prism-gem gem-b"></span><span class="art-code">N° 03</span></div>
+            <div class="arcade-meta"><span>3D CRYSTAL RUNNER</span><span>↗</span></div>
+            <h3>Prism Run</h3><p>Glide between lanes, gather prisms, and follow the glow.</p>
+            <span class="arcade-cta">Start a run <b>↗</b></span>
+          </a>
+          <a class="arcade-card reveal" href="/game/neon-drift/" aria-label="Play Neon Drift, a neon lane runner">
+            <div class="arcade-art art-neon"><span class="neon-road"></span><span class="neon-ball"></span><span class="neon-star">✦</span><span class="art-code">N° 04</span></div>
+            <div class="arcade-meta"><span>NEON LANE RUNNER</span><span>↗</span></div>
+            <h3>Neon Drift</h3><p>Race through the neon lanes. Collect orbs and dodge the blocks.</p>
+            <span class="arcade-cta">Play Neon Drift <b>↘</b></span>
+          </a>
+        </div>
+      </section>
 
-        tilt.addEventListener('pointerleave', () => {
-          tilt.style.transform = '';
-        });
+      <section class="section-wrap contact-section" id="contact">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <p class="eyebrow"><span class="section-index">07</span> CONTACT</p>
+            <h2>Let’s build<br /><span class="gradient-text">something bold.</span></h2>
+            <p>Open to product collaborations, freelance builds, and high-impact frontend engineering work.</p>
+            <div class="contact-status"><span class="pulse-dot"></span> Available for select projects</div>
+          </div>
+          <div class="contact-links">
+            <a href="https://github.com/Ajayvvishwakarma" target="_blank" rel="noreferrer"><span>GitHub</span><b>↗</b></a>
+            <a href="https://www.linkedin.com/in/ajay-vishwakarma/" target="_blank" rel="noreferrer"><span>LinkedIn</span><b>↗</b></a>
+            <a href="mailto:ajayvishwkrma2021@gmail.com"><span>Email</span><b>↗</b></a>
+            <button class="email-copy" id="copyEmail" type="button"><span id="emailText">ajayvishwkrma2021@gmail.com</span><b id="copyLabel">Copy</b></button>
+            <div class="local-time">Local time in India <span id="indiaTime">--:--:-- IST</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
 
-        card.addEventListener('click', (event) => {
-          if (event.target.closest('a')) return;
-          if (suppressClick) {
-            suppressClick = false;
-            return;
-          }
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">AJ<span>_</span></span><span class="brand-name">AJ<span>_</span>Dev</span></a>
+      <span>© <span id="year"></span> Ajay Vishwakarma</span>
+      <span>Built with care in neon mode <b>⚡</b></span>
+      <a class="back-top" href="#home">Back to top ↑</a>
+    </footer>
 
-          if (index === currentIndex) {
-            flipState[index] = !flipState[index];
-            const isFlipped = flipState[index];
-            card.classList.toggle('is-flipped', isFlipped);
-          } else {
-            setCurrentIndex(index, false);
-          }
-        });
-      }
-
-      function updateCards() {
-        const slots = [...document.querySelectorAll('.slot')];
-
-        slots.forEach((slot) => {
-          const index = Number(slot.dataset.index);
-          const card = slot.querySelector('.card');
-          const angle = ((index * step + rotation + 540) % 360) - 180;
-          const absAngle = Math.abs(angle);
-          const opacity = Math.max(0, 1 - absAngle / 130);
-          const blur = Math.min(absAngle / 14, 16);
-
-          slot.style.opacity = opacity.toFixed(3);
-          slot.style.filter = `blur(${blur.toFixed(2)}px)`;
-          slot.style.visibility = absAngle > 120 ? 'hidden' : 'visible';
-          slot.style.pointerEvents = absAngle > 100 ? 'none' : 'auto';
-          slot.style.zIndex = String(100 - absAngle);
-          slot.classList.toggle('is-front', index === currentIndex);
-          card.classList.toggle('is-flipped', !!flipState[index]);
-        });
-
-        carousel.style.transform = `rotateY(${rotation}deg)`;
-      }
-
-      function animate() {
-        rotation += (targetRotation - rotation) * 0.12;
-        if (Math.abs(targetRotation - rotation) < 0.1) {
-          rotation = targetRotation;
-        }
-        updateCards();
-        requestAnimationFrame(animate);
-      }
-
-      function onPointerDown(event) {
-        stage.setPointerCapture(event.pointerId);
-        dragStartX = event.clientX;
-        dragStartRotation = rotation;
-        dragDistance = 0;
-      }
-
-      function onPointerMove(event) {
-        if (event.buttons === 0) return;
-        dragDistance = Math.abs(event.clientX - dragStartX);
-        rotation = dragStartRotation + (event.clientX - dragStartX) * 0.4;
-        updateCards();
-      }
-
-      function onPointerUp() {
-        if (dragDistance > 6) {
-          suppressClick = true;
-          const nearest = Math.round((-rotation) / step);
-          setCurrentIndex(nearest, false);
-        }
-        dragDistance = 0;
-      }
-
-      function nextProject() {
-        setCurrentIndex(currentIndex + 1, false);
-      }
-
-      function prevProject() {
-        setCurrentIndex(currentIndex - 1, false);
-      }
-
-      prevBtn.addEventListener('click', prevProject);
-      nextBtn.addEventListener('click', nextProject);
-
-      stage.addEventListener('pointerdown', onPointerDown);
-      stage.addEventListener('pointermove', onPointerMove);
-      stage.addEventListener('pointerup', onPointerUp);
-      stage.addEventListener('pointerleave', onPointerUp);
-
-      stage.addEventListener('wheel', (event) => {
-        event.preventDefault();
-        if (Math.abs(event.deltaY) < 4) return;
-        if (event.deltaY > 0) {
-          nextProject();
-        } else {
-          prevProject();
-        }
-      }, { passive: false });
-
-      document.addEventListener('keydown', (event) => {
-        if (gameState === 'running') return;
-        if (event.key === 'ArrowRight') {
-          nextProject();
-        }
-        if (event.key === 'ArrowLeft') {
-          prevProject();
-        }
-      });
-
-      renderCards();
-      setCurrentIndex(0, true);
-      requestAnimationFrame(animate);
-    </script>
-    <script>
-      const gameCanvas = document.getElementById('gameCanvas');
-      const gameContext = gameCanvas.getContext('2d');
-      const gameScreen = gameCanvas.parentElement;
-      const gameScore = document.getElementById('gameScore');
-      const gameBest = document.getElementById('gameBest');
-      const gameStatus = document.getElementById('gameStatus');
-      const gameOverlay = document.getElementById('gameOverlay');
-      const overlayTitle = document.getElementById('overlayTitle');
-      const overlayCopy = document.getElementById('overlayCopy');
-      const gameStart = document.getElementById('gameStart');
-      const laneButtons = [document.getElementById('moveLeft'), document.getElementById('moveRight')];
-
-      let gameWidth = 0;
-      let gameHeight = 0;
-      let gameState = 'ready';
-      let gameLane = 1;
-      let gamePoints = 0;
-      let bestPoints = 0;
-      let gameObjects = [];
-      let spawnClock = 0;
-      let spawnCount = 0;
-      let gameTime = 0;
-      let previousFrame = 0;
-      let starField = [];
-
-      function resizeGame() {
-        const bounds = gameScreen.getBoundingClientRect();
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        gameWidth = bounds.width;
-        gameHeight = bounds.height;
-        gameCanvas.width = Math.round(gameWidth * pixelRatio);
-        gameCanvas.height = Math.round(gameHeight * pixelRatio);
-        gameContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        starField = Array.from({ length: Math.max(24, Math.round(gameWidth / 12)) }, () => ({
-          x: Math.random() * gameWidth,
-          y: Math.random() * gameHeight * 0.72,
-          size: Math.random() * 1.4 + 0.3,
-          phase: Math.random() * Math.PI * 2
-        }));
-      }
-
-      function project(lane, depth) {
-        const perspective = 1 - depth;
-        const horizon = gameHeight * 0.16;
-        return {
-          x: gameWidth / 2 + lane * gameWidth * 0.31 * perspective,
-          y: horizon + perspective * perspective * gameHeight * 0.9,
-          scale: 0.18 + perspective * 1.2
-        };
-      }
-
-      function drawGame(time) {
-        const ctx = gameContext;
-        if (!gameWidth || !gameHeight) return;
-        ctx.clearRect(0, 0, gameWidth, gameHeight);
-
-        starField.forEach((star) => {
-          const pulse = 0.35 + (Math.sin(time * 0.0015 + star.phase) + 1) * 0.28;
-          ctx.globalAlpha = pulse;
-          ctx.fillStyle = '#d9c7ff';
-          ctx.fillRect(star.x, star.y, star.size, star.size);
-        });
-        ctx.globalAlpha = 1;
-
-        const topLeft = project(-1.6, 1);
-        const topRight = project(1.6, 1);
-        const bottomLeft = project(-1.6, 0);
-        const bottomRight = project(1.6, 0);
-        const trackGradient = ctx.createLinearGradient(0, gameHeight * 0.16, 0, gameHeight);
-        trackGradient.addColorStop(0, 'rgba(0, 217, 255, 0.02)');
-        trackGradient.addColorStop(1, 'rgba(157, 0, 255, 0.13)');
-        ctx.beginPath();
-        ctx.moveTo(topLeft.x, topLeft.y);
-        ctx.lineTo(topRight.x, topRight.y);
-        ctx.lineTo(bottomRight.x, bottomRight.y);
-        ctx.lineTo(bottomLeft.x, bottomLeft.y);
-        ctx.closePath();
-        ctx.fillStyle = trackGradient;
-        ctx.fill();
-
-        ctx.lineWidth = 1;
-        for (let laneLine = -1; laneLine <= 1; laneLine += 1) {
-          const near = project(laneLine, 0);
-          const far = project(laneLine, 1);
-          ctx.beginPath();
-          ctx.moveTo(far.x, far.y);
-          ctx.lineTo(near.x, near.y);
-          ctx.strokeStyle = laneLine === -1 || laneLine === 1
-            ? 'rgba(0, 217, 255, 0.46)'
-            : 'rgba(157, 0, 255, 0.5)';
-          ctx.shadowColor = laneLine === 0 ? '#9d00ff' : '#00d9ff';
-          ctx.shadowBlur = 10;
-          ctx.stroke();
-        }
-        ctx.shadowBlur = 0;
-
-        for (let line = 0; line < 14; line += 1) {
-          const phase = ((line / 14) + (gameTime * 0.48)) % 1;
-          const depth = 1 - phase;
-          const left = project(-1.6, depth);
-          const right = project(1.6, depth);
-          ctx.beginPath();
-          ctx.moveTo(left.x, left.y);
-          ctx.lineTo(right.x, right.y);
-          ctx.strokeStyle = `rgba(157, 0, 255, ${0.08 + phase * 0.3})`;
-          ctx.lineWidth = 0.6 + phase * 1.1;
-          ctx.stroke();
-        }
-
-        gameObjects.forEach((object) => {
-          const point = project(object.lane, object.depth);
-          const size = 10 * point.scale;
-          if (object.type === 'orb') {
-            const glow = ctx.createRadialGradient(point.x, point.y, 1, point.x, point.y, size * 2.5);
-            glow.addColorStop(0, 'rgba(0, 217, 255, 0.9)');
-            glow.addColorStop(0.35, 'rgba(157, 0, 255, 0.45)');
-            glow.addColorStop(1, 'rgba(157, 0, 255, 0)');
-            ctx.fillStyle = glow;
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, size * 2.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.beginPath();
-            ctx.arc(point.x, point.y, size * 0.72, 0, Math.PI * 2);
-            ctx.fillStyle = '#b7f9ff';
-            ctx.shadowColor = '#00d9ff';
-            ctx.shadowBlur = 15 * point.scale;
-            ctx.fill();
-            ctx.shadowBlur = 0;
-          } else {
-            const half = size * 0.72;
-            ctx.fillStyle = 'rgba(255, 43, 214, 0.2)';
-            ctx.strokeStyle = '#ff5ee1';
-            ctx.lineWidth = 1.4 * point.scale;
-            ctx.shadowColor = '#ff2bd6';
-            ctx.shadowBlur = 14 * point.scale;
-            ctx.beginPath();
-            ctx.moveTo(point.x - half, point.y - half);
-            ctx.lineTo(point.x + half, point.y - half);
-            ctx.lineTo(point.x + half, point.y + half);
-            ctx.lineTo(point.x - half, point.y + half);
-            ctx.closePath();
-            ctx.fill();
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-          }
-        });
-
-        const player = project(gameLane - 1, 0.04);
-        const shipSize = Math.max(15, Math.min(26, gameWidth * 0.035));
-        const bob = gameState === 'running' ? Math.sin(time * 0.009) * 2 : Math.sin(time * 0.002) * 3;
-        ctx.save();
-        ctx.translate(player.x, player.y - 16 + bob);
-        ctx.shadowColor = '#00d9ff';
-        ctx.shadowBlur = 20;
-        ctx.fillStyle = '#d8fcff';
-        ctx.strokeStyle = '#00d9ff';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, -shipSize);
-        ctx.lineTo(shipSize * 0.72, shipSize * 0.52);
-        ctx.lineTo(0, shipSize * 0.22);
-        ctx.lineTo(-shipSize * 0.72, shipSize * 0.52);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = 'rgba(157, 0, 255, 0.9)';
-        ctx.beginPath();
-        ctx.ellipse(0, shipSize * 0.66, shipSize * 0.22, shipSize * (0.25 + Math.sin(time * 0.02) * 0.08), 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function startGame() {
-        gameState = 'running';
-        gameLane = 1;
-        gamePoints = 0;
-        gameObjects = [];
-        spawnClock = 0;
-        spawnCount = 0;
-        gameTime = 0;
-        gameScore.textContent = '0';
-        gameStatus.textContent = 'Collect the energy';
-        gameOverlay.hidden = true;
-        previousFrame = 0;
-      }
-
-      function endGame() {
-        gameState = 'over';
-        bestPoints = Math.max(bestPoints, gamePoints);
-        gameBest.textContent = String(bestPoints);
-        gameStatus.textContent = 'Run complete';
-        overlayTitle.textContent = 'Nice run!';
-        overlayCopy.textContent = `You scored ${gamePoints}. Ready to beat your best?`;
-        gameStart.textContent = 'Run it back';
-        gameOverlay.hidden = false;
-      }
-
-      function moveLane(direction) {
-        if (gameState !== 'running') return;
-        gameLane = Math.max(0, Math.min(2, gameLane + direction));
-      }
-
-      function updateGame(time) {
-        const dt = previousFrame ? Math.min((time - previousFrame) / 1000, 0.04) : 0;
-        previousFrame = time;
-
-        if (gameState === 'running') {
-          gameTime += dt;
-          spawnClock += dt;
-          const spawnInterval = Math.max(0.48, 0.88 - gameTime * 0.009);
-          if (spawnClock >= spawnInterval) {
-            spawnClock = 0;
-            gameObjects.push({
-              lane: Math.floor(Math.random() * 3),
-              depth: 1,
-              type: spawnCount++ === 0 || Math.random() < 0.68 ? 'orb' : 'block'
-            });
-          }
-
-          gameObjects.forEach((object) => {
-            object.depth -= dt * (0.38 + Math.min(gameTime * 0.006, 0.2));
-            if (object.depth < 0.1 && !object.hit && object.lane === gameLane) {
-              object.hit = true;
-              if (object.type === 'block') {
-                endGame();
-              } else {
-                gamePoints += 10;
-                gameScore.textContent = String(gamePoints);
-                gameStatus.textContent = 'Orb collected +10';
-              }
-            }
-          });
-          gameObjects = gameObjects.filter((object) => object.depth > 0.035 && !object.hit);
-          if (gameState === 'running' && gameTime > 1 && Math.floor(gameTime) % 8 === 0) {
-            gameStatus.textContent = 'Speed increasing';
-          }
-        }
-
-        drawGame(time);
-        requestAnimationFrame(updateGame);
-      }
-
-      gameStart.addEventListener('click', startGame);
-      document.getElementById('moveLeft').addEventListener('click', () => moveLane(-1));
-      document.getElementById('moveRight').addEventListener('click', () => moveLane(1));
-      document.addEventListener('keydown', (event) => {
-        if (gameState === 'running' && (event.key === 'ArrowLeft' || event.key.toLowerCase() === 'a')) {
-          event.preventDefault();
-          moveLane(-1);
-        } else if (gameState === 'running' && (event.key === 'ArrowRight' || event.key.toLowerCase() === 'd')) {
-          event.preventDefault();
-          moveLane(1);
-        } else if (event.code === 'Space' && gameState !== 'running' && !event.target.closest('button')) {
-          startGame();
-        }
-      });
-
-      window.addEventListener('resize', resizeGame);
-      resizeGame();
-      requestAnimationFrame(updateGame);
-    </script>
-    <script>
-      const welcomeAudio = document.getElementById('welcomeAudio');
-      const welcomeAudioLabel = document.getElementById('welcomeAudioLabel');
-
-      function playWelcome() {
-        if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
-          welcomeAudioLabel.textContent = 'Voice is unavailable in this browser';
-          welcomeAudio.disabled = true;
-          return;
-        }
-
-        window.speechSynthesis.cancel();
-        const greeting = new SpeechSynthesisUtterance('Welcome, Dev Ajay.');
-        greeting.lang = 'en-IN';
-        greeting.rate = 0.92;
-        greeting.pitch = 1;
-        greeting.onstart = () => {
-          welcomeAudioLabel.textContent = 'Playing welcome';
-          welcomeAudio.setAttribute('aria-pressed', 'true');
-        };
-        greeting.onend = () => {
-          welcomeAudioLabel.textContent = 'Hear my welcome';
-          welcomeAudio.setAttribute('aria-pressed', 'false');
-        };
-        greeting.onerror = () => {
-          welcomeAudioLabel.textContent = 'Hear my welcome';
-          welcomeAudio.setAttribute('aria-pressed', 'false');
-        };
-        window.speechSynthesis.speak(greeting);
-      }
-
-      welcomeAudio.addEventListener('click', playWelcome);
-      playWelcome();
-      window.addEventListener('pagehide', () => window.speechSynthesis?.cancel(), { once: true });
-    </script>
+    <script type="module" src="/src/portfolio.js"></script>
   </body>
 </html>

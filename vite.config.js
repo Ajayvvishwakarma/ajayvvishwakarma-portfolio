@@ -10,6 +10,7 @@ export default defineConfig({
         'game/index.html',
         'game/aether-garden/index.html',
         'game/prism-run/index.html',
+        'game/neon-drift/index.html',
       ],
     },
   },
