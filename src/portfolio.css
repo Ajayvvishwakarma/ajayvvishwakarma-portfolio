@@ -122,13 +122,9 @@ h1,h2,h3,p { margin-top: 0; }
 
 .about-section { display: grid; min-height: 580px; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 9%; padding-top: 105px; padding-bottom: 80px; }
 .about-visual { position: relative; display: grid; min-height: 390px; place-items: center; }
-.portrait-frame { position: relative; display: grid; width: min(320px,90%); aspect-ratio: .92; overflow: hidden; place-items: center; border: 1px solid rgba(171,148,255,.3); border-radius: 28px; background: radial-gradient(ellipse at 50% 34%,rgba(106,202,224,.22),transparent 34%),radial-gradient(ellipse at 70% 76%,rgba(152,78,228,.32),transparent 41%),linear-gradient(145deg,#17152a,#0d0c18 60%,#171125); box-shadow: 0 30px 80px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06); }
-.portrait-frame::after { position: absolute; inset: 0; background: linear-gradient(135deg,transparent 30%,rgba(174,158,255,.09),transparent 70%); content: ""; }
-.portrait-glow { position: absolute; top: 18%; width: 52%; aspect-ratio: 1; border-radius: 50%; background: #a18bff; filter: blur(75px); opacity: .21; }
-.portrait-monogram { z-index: 1; color: transparent; background: linear-gradient(145deg,#e1faff,#86ddf7 42%,#c298ff 78%,#f1a6dc); background-clip: text; font: 600 clamp(5rem,10vw,8rem)/1 var(--display); letter-spacing: -.12em; text-shadow: 0 0 48px rgba(123,218,250,.14); }
-.portrait-monogram span { color: var(--pink); }
-.portrait-ring { position: absolute; z-index: 1; width: 74%; height: 25%; border: 1px solid rgba(128,223,248,.26); border-radius: 50%; transform: rotate(-35deg); }
-.ring-b { width: 55%; height: 80%; border-color: rgba(204,159,255,.23); transform: rotate(35deg); }
+.portrait-frame { position: relative; width: min(320px,90%); aspect-ratio: .82; overflow: hidden; border: 1px solid rgba(171,148,255,.3); border-radius: 28px; background: linear-gradient(145deg,#17152a,#0d0c18 60%,#171125); box-shadow: 0 30px 80px rgba(0,0,0,.25),inset 0 1px rgba(255,255,255,.06); }
+.portrait-image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 70% 43%; }
+.portrait-frame::after { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(13,12,24,.04) 55%,rgba(13,12,24,.82)),linear-gradient(135deg,transparent 30%,rgba(174,158,255,.09),transparent 70%); content: ""; pointer-events: none; }
 .portrait-label { position: absolute; z-index: 2; right: 18px; bottom: 17px; left: 18px; display: flex; justify-content: space-between; color: #9d99ad; font: 500 .47rem var(--mono); letter-spacing: .1em; }
 .float-tag { position: absolute; z-index: 2; display: grid; width: 47px; height: 47px; place-items: center; border: 1px solid rgba(255,255,255,.1); border-radius: 14px; color: var(--cyan); background: rgba(15,14,27,.88); box-shadow: 0 14px 35px rgba(0,0,0,.24); }
 .tag-code { top: 16%; right: -1%; font: 500 .62rem var(--mono); }
