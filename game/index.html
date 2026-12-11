@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080812" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080811'/%3E%3Cpath d='M32 8l18 18-18 18-18-18z' fill='none' stroke='%23b3a1ff' stroke-width='4'/%3E%3C/svg%3E" />
+    <title>NEXUS — 3D Flight Game</title>
+  </head>
+  <body>
+    <canvas id="world"></canvas>
+    <div class="grain"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Nexus home">
+        <span class="brand-mark"><i></i><i></i></span>
+        <span>NEXUS</span>
+      </a>
+      <button id="soundButton" class="sound" type="button" aria-label="Toggle sound">
+        <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="eyebrow"><span></span> FLIGHT PROGRAM 01</div>
+        <h1>ENTER THE<br /><em>UNKNOWN</em></h1>
+        <p>Navigate the ion storm. Chase the energy cores.<br />How far can you go?</p>
+        <button id="startButton" class="launch" type="button">
+          <span>START FLIGHT</span>
+          <b>→</b>
+        </button>
+      </section>
+
+      <aside class="hud" id="hud" aria-live="polite">
+        <div class="hud-item">
+          <span>DISTANCE</span>
+          <strong id="distance">0000</strong>
+          <small>KM</small>
+        </div>
+        <div class="hud-item">
+          <span>CORES</span>
+          <strong id="cores">00</strong>
+          <small>/ 12</small>
+        </div>
+      </aside>
+
+      <div class="speed" id="speed">
+        <span id="speedValue">0</span>
+        <small>VELOCITY</small>
+      </div>
+
+      <div class="controls">
+        <span>MOUSE</span>
+        <div class="mouse"><i></i></div>
+        <span>TO STEER</span>
+      </div>
+
+      <div class="game-over" id="gameOver">
+        <div class="eyebrow"><span></span> RUN COMPLETE</div>
+        <h2>FLIGHT<br />RECORDED</h2>
+        <p><strong id="finalDistance">0</strong> KM <b>·</b> <strong id="finalCores">0</strong> CORES</p>
+        <button id="restartButton" class="launch" type="button">
+          <span>FLY AGAIN</span><b>↻</b>
+        </button>
+      </div>
+    </main>
+
+    <footer>
+      <span>SECTOR 7G</span>
+      <span class="status"><i></i> SYSTEMS READY</span>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

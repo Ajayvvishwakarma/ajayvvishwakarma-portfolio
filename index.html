@@ -611,6 +611,45 @@
         background: rgba(0, 217, 255, 0.1);
       }
 
+      .flight-section {
+        width: min(1000px, 100%);
+        margin: clamp(2.5rem, 7vw, 5rem) auto 0;
+      }
+
+      .flight-heading {
+        margin-bottom: 1.35rem;
+        text-align: center;
+      }
+
+      .flight-heading h2 {
+        margin: 0.65rem 0 0;
+        font-family: "Unbounded", "Segoe UI", sans-serif;
+        font-size: clamp(1.65rem, 4vw, 2.5rem);
+        letter-spacing: -0.06em;
+      }
+
+      .flight-heading p {
+        margin: 0.65rem 0 0;
+        color: var(--muted);
+        font-size: 0.88rem;
+        line-height: 1.7;
+      }
+
+      .flight-frame-shell {
+        overflow: hidden;
+        border: 1px solid rgba(157, 0, 255, 0.48);
+        border-radius: 24px;
+        background: #080811;
+        box-shadow: 0 0 50px rgba(157, 0, 255, 0.14), 0 22px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .flight-frame {
+        display: block;
+        width: 100%;
+        height: clamp(500px, 62vw, 680px);
+        border: 0;
+      }
+
       .footer h2 {
         margin: 0;
         font-family: "Unbounded", "Segoe UI", sans-serif;
@@ -795,6 +834,23 @@
               <button class="lane-btn" id="moveRight" type="button" aria-label="Move right">→</button>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="flight-section" aria-labelledby="flightTitle">
+        <div class="flight-heading">
+          <p class="eyebrow">Immersive 3D side quest</p>
+          <h2 id="flightTitle">NEXUS: FLIGHT EXPERIENCE</h2>
+          <p>Take the controls, weave through the ion storm, and collect glowing energy cores.</p>
+        </div>
+        <div class="flight-frame-shell">
+          <iframe
+            class="flight-frame"
+            src="/game/"
+            title="NEXUS 3D flight game"
+            loading="lazy"
+            allow="fullscreen"
+          ></iframe>
         </div>
       </section>
 
