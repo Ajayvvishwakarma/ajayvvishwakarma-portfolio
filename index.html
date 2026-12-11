@@ -678,6 +678,10 @@
         border: 0;
       }
 
+      .prism-frame {
+        height: clamp(500px, 60vw, 650px);
+      }
+
       .footer h2 {
         margin: 0;
         font-family: "Unbounded", "Segoe UI", sans-serif;
@@ -880,6 +884,23 @@
             class="flight-frame"
             src="/game/"
             title="NEXUS 3D flight game"
+            loading="lazy"
+            allow="fullscreen"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="flight-section" aria-labelledby="prismTitle">
+        <div class="flight-heading">
+          <p class="eyebrow">A new world to explore</p>
+          <h2 id="prismTitle">PRISM RUN: LUMEN VALLEY</h2>
+          <p>Roll through a glowing crystal world, collect prisms, and dodge the shifting shards.</p>
+        </div>
+        <div class="flight-frame-shell">
+          <iframe
+            class="flight-frame prism-frame"
+            src="/game/prism-run/"
+            title="Prism Run 3D crystal runner"
             loading="lazy"
             allow="fullscreen"
           ></iframe>

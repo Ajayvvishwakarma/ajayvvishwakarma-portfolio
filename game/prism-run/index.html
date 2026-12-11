@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090817" />
+    <meta name="description" content="Prism Run is a smooth 3D crystal runner through a luminous neon valley." />
+    <title>Prism Run — Lumen Valley</title>
+  </head>
+  <body>
+    <canvas id="prismWorld" aria-label="3D crystal runner game world"></canvas>
+
+    <main class="game-shell">
+      <header class="game-topbar">
+        <a class="game-brand" href="#" aria-label="Prism Run home">
+          <span class="brand-gem" aria-hidden="true">✦</span>
+          <span>PRISM RUN</span>
+        </a>
+        <span class="world-status"><i></i> LUMEN VALLEY</span>
+      </header>
+
+      <section class="game-intro" id="intro">
+        <p class="eyebrow"><span></span> CRYSTAL RUNNER · 3D WORLD</p>
+        <h1>CHASE<br /><em>THE LIGHT</em></h1>
+        <p class="intro-copy">Glide between the lanes, gather prisms, and follow the glow.</p>
+        <button class="start-button" id="startButton" type="button">
+          <span>START RUN</span><b aria-hidden="true">↗</b>
+        </button>
+      </section>
+
+      <section class="score-hud" id="scoreHud" aria-label="Run stats">
+        <div><span>PRISMS</span><strong id="prismScore">00</strong></div>
+        <div><span>DISTANCE</span><strong id="distanceScore">000</strong></div>
+        <div><span>PACE</span><strong id="paceScore">0</strong></div>
+      </section>
+
+      <div class="lane-controls" id="laneControls" aria-label="Move between lanes">
+        <button id="leftButton" type="button" aria-label="Move left">←</button>
+        <span>← / → &nbsp; OR &nbsp; A / D</span>
+        <button id="rightButton" type="button" aria-label="Move right">→</button>
+      </div>
+
+      <section class="end-card" id="endCard" aria-live="polite">
+        <p class="eyebrow"><span></span> VALLEY COMPLETE</p>
+        <h2>BEAUTIFULLY<br />DONE.</h2>
+        <p>You gathered <strong id="finalPrisms">0</strong> prisms across <strong id="finalDistance">0</strong>m.</p>
+        <button class="start-button" id="againButton" type="button">
+          <span>RUN IT AGAIN</span><b aria-hidden="true">↻</b>
+        </button>
+      </section>
+
+      <footer class="game-footer">
+        <span>KEEP YOUR EYES ON THE LIGHT</span>
+        <span>✦ &nbsp; SMOOTH RUNNING</span>
+      </footer>
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

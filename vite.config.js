@@ -5,7 +5,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      input: ['index.html', 'game/index.html'],
+      input: ['index.html', 'game/index.html', 'game/prism-run/index.html'],
     },
   },
   server: {
