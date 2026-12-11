@@ -97,6 +97,15 @@ let speed = 0;
 let targetX = 0;
 let targetY = 0;
 let shake = 0;
+const readBest = (key) => {
+  const value = Number(localStorage.getItem(key) || 0);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+};
+let bestDistance = readBest('nexusBestDistance');
+let bestCores = readBest('nexusBestCores');
+
+document.querySelector('#bestDistance').textContent = String(bestDistance).padStart(4, '0');
+document.querySelector('#bestCores').textContent = String(bestCores).padStart(2, '0');
 
 function makeObstacle() {
   const group = new THREE.Group();
@@ -175,10 +184,18 @@ window.addEventListener('touchmove', (event) => {
 }, { passive: true });
 
 function endGame() {
+  if (!playing) return;
   playing = false;
   gameOver = true;
   shake = 1;
-  document.querySelector('#finalDistance').textContent = Math.floor(score);
+  const finalDistance = Math.floor(score);
+  bestDistance = Math.max(bestDistance, finalDistance);
+  bestCores = Math.max(bestCores, collected);
+  localStorage.setItem('nexusBestDistance', String(bestDistance));
+  localStorage.setItem('nexusBestCores', String(bestCores));
+  document.querySelector('#bestDistance').textContent = String(bestDistance).padStart(4, '0');
+  document.querySelector('#bestCores').textContent = String(bestCores).padStart(2, '0');
+  document.querySelector('#finalDistance').textContent = finalDistance;
   document.querySelector('#finalCores').textContent = collected;
   hud.classList.remove('visible');
   speedEl.classList.remove('visible');

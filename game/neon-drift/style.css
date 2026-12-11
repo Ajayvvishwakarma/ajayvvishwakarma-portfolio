@@ -24,6 +24,7 @@ button { font: inherit; }
 h1,h2 { margin: 0; font: 600 clamp(3.2rem,8vw,6rem)/.84 "Space Grotesk","Segoe UI",sans-serif; letter-spacing: -.08em; }
 h1 span { color: transparent; -webkit-text-stroke: 1px #e598ed; }
 .intro > p:not(.eyebrow),.game-over > p:not(.eyebrow) { max-width: 290px; margin: 20px 0; color: #a7a1b7; font-size: .73rem; line-height: 1.8; }
+.intro .control-hint { margin: -8px 0 17px; color: #89839b; font: 500 .47rem "DM Mono",monospace; letter-spacing: .1em; }
 .start-button { display: inline-flex; min-width: 160px; align-items: center; justify-content: space-between; gap: 18px; padding: 8px 9px 8px 16px; border: 1px solid rgba(123,221,248,.42); border-radius: 99px; color: #effaff; background: linear-gradient(110deg,rgba(100,77,190,.4),rgba(22,147,169,.16)); box-shadow: 0 0 27px rgba(107,127,245,.14); cursor: pointer; font-size: .59rem; font-weight: 700; letter-spacing: .13em; transition: transform .2s,border-color .2s; }
 .start-button span { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 50%; color: #0c101b; background: linear-gradient(145deg,#8bf1ff,#ddc3ff); font-size: .9rem; }
 .start-button:hover { border-color: #9af0ff; transform: translateY(-2px); }

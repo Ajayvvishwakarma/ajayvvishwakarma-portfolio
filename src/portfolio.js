@@ -7,6 +7,7 @@ const projects = [
     description: 'Pilot a sleek starship through a vivid ion storm. Collect energy cores and see how far your reflexes take you.',
     tags: ['Three.js', 'WebGL', 'Interactive'],
     href: '/game/',
+    image: '/images/project-nexus.webp',
     icon: '✧',
     tone: 'cyan'
   },
@@ -16,6 +17,7 @@ const projects = [
     description: 'Wander at your own pace through a luminous floating island. Find five lost stars and awaken the portal.',
     tags: ['Three.js', 'Exploration', '3D'],
     href: '/game/aether-garden/',
+    image: '/images/project-aether-garden.webp',
     icon: '✦',
     tone: 'violet'
   },
@@ -25,6 +27,7 @@ const projects = [
     description: 'Glide through the neon valley, collect glowing prisms, and dodge shards as the world picks up speed.',
     tags: ['Three.js', 'Runner', 'Arcade'],
     href: '/game/prism-run/',
+    image: '/images/project-prism-run.webp',
     icon: '◇',
     tone: 'pink'
   },
@@ -34,6 +37,7 @@ const projects = [
     description: 'Switch lanes, gather energy orbs, and stay clear of the blocks in this quick neon arcade challenge.',
     tags: ['Canvas', 'Arcade', 'Responsive'],
     href: '/game/neon-drift/',
+    image: '/images/project-neon-drift.webp',
     icon: '◈',
     tone: 'mint'
   }
@@ -55,12 +59,15 @@ function renderProjects() {
       <article class="work-card" data-tone="${project.tone}" data-index="${index}"
         aria-label="${project.name}, ${project.type}"
         style="transform:translate(-50%,-50%) rotateY(${normalizedAngle}deg) translateZ(230px) scale(${distance ? 0.91 : 1});opacity:${visible ? (distance ? 0.6 : 1) : 0};filter:blur(${distance ? 1.1 : 0}px);z-index:${10 - distance};pointer-events:${distance < 2 ? 'auto' : 'none'}">
-        <div class="work-card-art"><span aria-hidden="true">${project.icon}</span></div>
+        <div class="work-card-art"><img src="${project.image}" alt="Screenshot of ${project.name}" loading="lazy" decoding="async" /><span aria-hidden="true">${project.icon}</span></div>
         <div class="work-card-top"><span>PROJECT 0${index + 1}</span><span>${project.type}</span></div>
         <h3>${project.name}</h3>
         <p>${project.description}</p>
         <div class="work-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
-        <a class="work-card-link" href="${project.href}" aria-label="Play ${project.name}">Play experience ↗</a>
+        <div class="work-card-actions">
+          <a class="work-card-link" href="${project.href}" aria-label="Play ${project.name}">Play demo ↗</a>
+          <a class="work-source-link" href="https://github.com/Ajayvvishwakarma/ajayvvishwakarma-portfolio" target="_blank" rel="noreferrer" aria-label="View ${project.name} source on GitHub">Source ↗</a>
+        </div>
       </article>`;
   }).join('');
 
@@ -95,6 +102,15 @@ document.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowLeft') setProject(activeProject - 1);
 });
 renderProjects();
+
+const savedBest = (key) => {
+  const value = Number(localStorage.getItem(key) || 0);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+};
+document.querySelector('#nexusBest').textContent = `${String(savedBest('nexusBestDistance')).padStart(4, '0')} km`;
+document.querySelector('#aetherBest').textContent = `${savedBest('aetherGardenCompletions')} portals`;
+document.querySelector('#prismBest').textContent = `${savedBest('prismRunBestPrisms')} prisms`;
+document.querySelector('#neonBest').textContent = `${String(savedBest('neonDriftBest')).padStart(3, '0')} pts`;
 
 const stackStage = document.querySelector('.stack-stage');
 let stackPointer = null;
@@ -164,6 +180,19 @@ copyButton.addEventListener('click', async () => {
   } catch {
     window.location.href = 'mailto:ajayvishwkrma2021@gmail.com';
   }
+});
+
+document.querySelector('#contactForm').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const formData = new FormData(event.currentTarget);
+  const subject = `Portfolio inquiry from ${formData.get('name')}`;
+  const body = [
+    `Name: ${formData.get('name')}`,
+    `Email: ${formData.get('email')}`,
+    '',
+    formData.get('message')
+  ].join('\n');
+  window.location.href = `mailto:ajayvishwkrma2021@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
 function updateIndiaTime() {

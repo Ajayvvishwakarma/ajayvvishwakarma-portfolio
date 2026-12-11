@@ -216,24 +216,28 @@
             <div class="arcade-art art-nexus"><span class="art-orbit orbit-x"></span><span class="art-orbit orbit-y"></span><span class="art-cube">✧</span><span class="art-code">N° 01</span></div>
             <div class="arcade-meta"><span>3D SPACE FLIGHT</span><span>↗</span></div>
             <h3>NEXUS</h3><p>Steer through the ion storm. Chase the energy cores.</p>
+            <div class="arcade-best"><span>PERSONAL BEST</span><strong id="nexusBest">0000 km</strong></div>
             <span class="arcade-cta">Enter the experience <b>↗</b></span>
           </a>
           <a class="arcade-card reveal" href="/game/aether-garden/" aria-label="Explore Aether Garden, a 3D exploration game">
             <div class="arcade-art art-aether"><span class="garden-moon"></span><span class="garden-island"></span><span class="garden-star star-a">✦</span><span class="garden-star star-b">✧</span><span class="art-code">N° 02</span></div>
             <div class="arcade-meta"><span>3D EXPLORATION</span><span>↗</span></div>
             <h3>Aether Garden</h3><p>Wander through a floating sanctuary and find its lost stars.</p>
+            <div class="arcade-best"><span>PORTALS OPENED</span><strong id="aetherBest">0 portals</strong></div>
             <span class="arcade-cta">Explore the garden <b>↗</b></span>
           </a>
           <a class="arcade-card reveal" href="/game/prism-run/" aria-label="Play Prism Run, a 3D crystal runner">
             <div class="arcade-art art-prism"><span class="prism-lane"></span><span class="prism-gem gem-a"></span><span class="prism-gem gem-b"></span><span class="art-code">N° 03</span></div>
             <div class="arcade-meta"><span>3D CRYSTAL RUNNER</span><span>↗</span></div>
             <h3>Prism Run</h3><p>Glide between lanes, gather prisms, and follow the glow.</p>
+            <div class="arcade-best"><span>PERSONAL BEST</span><strong id="prismBest">0 prisms</strong></div>
             <span class="arcade-cta">Start a run <b>↗</b></span>
           </a>
           <a class="arcade-card reveal" href="/game/neon-drift/" aria-label="Play Neon Drift, a neon lane runner">
             <div class="arcade-art art-neon"><span class="neon-road"></span><span class="neon-ball"></span><span class="neon-star">✦</span><span class="art-code">N° 04</span></div>
             <div class="arcade-meta"><span>NEON LANE RUNNER</span><span>↗</span></div>
             <h3>Neon Drift</h3><p>Race through the neon lanes. Collect orbs and dodge the blocks.</p>
+            <div class="arcade-best"><span>PERSONAL BEST</span><strong id="neonBest">000 pts</strong></div>
             <span class="arcade-cta">Play Neon Drift <b>↘</b></span>
           </a>
         </div>
@@ -252,6 +256,16 @@
             <a href="https://www.linkedin.com/in/ajay-vishwakarma/" target="_blank" rel="noreferrer"><span>LinkedIn</span><b>↗</b></a>
             <a href="mailto:ajayvishwkrma2021@gmail.com"><span>Email</span><b>↗</b></a>
             <button class="email-copy" id="copyEmail" type="button"><span id="emailText">ajayvishwkrma2021@gmail.com</span><b id="copyLabel">Copy</b></button>
+            <form class="contact-form" id="contactForm">
+              <label for="contactName">Name</label>
+              <input id="contactName" name="name" autocomplete="name" required />
+              <label for="contactEmail">Email</label>
+              <input id="contactEmail" name="email" type="email" autocomplete="email" required />
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="3" required></textarea>
+              <button class="contact-submit" type="submit">Compose email <span aria-hidden="true">↗</span></button>
+              <p class="contact-form-note">Your email app will open with your message ready to send.</p>
+            </form>
             <div class="local-time">Local time in India <span id="indiaTime">--:--:-- IST</span></div>
           </div>
         </div>

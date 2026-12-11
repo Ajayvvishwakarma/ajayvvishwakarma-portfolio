@@ -162,6 +162,8 @@ h1 em {
   font-size: 0.75rem;
   line-height: 1.8;
 }
+.best-line { margin: -10px 0 17px; color: rgba(207, 201, 230, 0.55); font-size: 0.5rem; font-weight: 600; letter-spacing: 0.12em; }
+.best-line strong { color: #d4cbff; }
 
 .play-button {
   display: inline-flex;

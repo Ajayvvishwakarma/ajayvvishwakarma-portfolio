@@ -197,6 +197,15 @@ let targetX = 0;
 let distance = 0;
 let prisms = 0;
 let pace = 13;
+const readBest = (key) => {
+  const value = Number(localStorage.getItem(key) || 0);
+  return Number.isFinite(value) && value >= 0 ? value : 0;
+};
+let bestPrisms = readBest('prismRunBestPrisms');
+let bestDistance = readBest('prismRunBestDistance');
+
+document.querySelector('#bestPrisms').textContent = String(bestPrisms);
+document.querySelector('#bestDistance').textContent = String(bestDistance).padStart(3, '0');
 
 function moveLane(direction) {
   if (state !== 'running') return;
@@ -225,6 +234,12 @@ function startRun() {
 function finishRun() {
   if (state !== 'running') return;
   state = 'over';
+  bestPrisms = Math.max(bestPrisms, prisms);
+  bestDistance = Math.max(bestDistance, Math.floor(distance));
+  localStorage.setItem('prismRunBestPrisms', String(bestPrisms));
+  localStorage.setItem('prismRunBestDistance', String(bestDistance));
+  document.querySelector('#bestPrisms').textContent = String(bestPrisms);
+  document.querySelector('#bestDistance').textContent = String(bestDistance).padStart(3, '0');
   finalPrisms.textContent = String(prisms);
   finalDistance.textContent = String(Math.floor(distance));
   laneControls.classList.remove('is-hidden');

@@ -274,6 +274,10 @@ const clock = new THREE.Clock();
 
 let state = 'intro';
 let foundStars = 0;
+const storedPortalCount = Number(localStorage.getItem('aetherGardenCompletions') || 0);
+let portalCount = Number.isFinite(storedPortalCount) && storedPortalCount >= 0 ? storedPortalCount : 0;
+
+document.querySelector('#portalCount').textContent = String(portalCount);
 
 function startExploring() {
   state = 'exploring';
@@ -297,6 +301,9 @@ function startExploring() {
 
 function finishExploring() {
   state = 'complete';
+  portalCount += 1;
+  localStorage.setItem('aetherGardenCompletions', String(portalCount));
+  document.querySelector('#portalCount').textContent = String(portalCount);
   touchPad.classList.add('is-hidden');
   gameHud.classList.remove('is-visible');
   winCard.classList.add('is-visible');

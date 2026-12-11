@@ -166,6 +166,9 @@ h1 em {
   font-size: 0.76rem;
   line-height: 1.8;
 }
+.best-line { margin: -10px 0 12px; color: rgba(207, 201, 230, 0.55); font-size: 0.49rem; font-weight: 600; letter-spacing: 0.12em; }
+.best-line strong { color: #d4cbff; }
+.control-hint { margin: 0 0 15px; color: rgba(207, 201, 230, 0.48); font-size: 0.48rem; font-weight: 600; letter-spacing: 0.1em; }
 
 .start-button {
   display: inline-flex;

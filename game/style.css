@@ -154,6 +154,8 @@ h1 em {
   line-height: 1.75;
   letter-spacing: .02em;
 }
+.hero .best-line { margin: -17px 0 22px; color: #8f8aa2; font: 500 9px 'DM Mono', monospace; letter-spacing: .12em; }
+.best-line strong { color: #d3c8ff; }
 
 .launch {
   width: 178px;
